@@ -185,6 +185,10 @@ export type Database = {
         Args: Record<string, never>;
         Returns: boolean;
       };
+      toggle_rsvp: {
+        Args: { p_event_id: string };
+        Returns: string;
+      };
     };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;

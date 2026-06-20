@@ -92,6 +92,6 @@ npm run dev
 ## Known v1 limitations (by design)
 - **UTC times** — event times display in UTC (`lib/events/format.ts`, single constant to change).
 - **No auto-close** — polls close only when an admin clicks "Close Poll" (`closes_at` is informational).
-- **Soft capacity** — a simultaneous-RSVP race could marginally exceed capacity (no DB-level count lock in v1).
+- **Capacity** — enforced atomically via the `toggle_rsvp` Postgres function (locks the event row), so concurrent RSVPs cannot overbook.
 - **Cover images** — events use a default cover URL; no upload yet (Supabase Storage is the future path).
 - **Two admin sources of truth** — `ADMIN_EMAILS` (env, for Next.js) and `app.admin_emails` (Postgres, for RLS) must be kept in sync manually.
