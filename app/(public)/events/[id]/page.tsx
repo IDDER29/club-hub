@@ -2,8 +2,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getEventById } from '@/lib/events/queries';
+import { getEventById, getEventRsvpState } from '@/lib/events/queries';
 import { formatEventDate, formatEventTime } from '@/lib/events/format';
+import { getCurrentUser } from '@/lib/auth/session';
+import RsvpButton from './RsvpButton';
+import AttendeesFacepile from './AttendeesFacepile';
 
 export const revalidate = 60;
 
@@ -29,6 +32,11 @@ export default async function EventDetailsPage({
   const { id } = await params;
   const event = await getEventById(id);
   if (!event) notFound();
+
+  const user = await getCurrentUser();
+  const { goingCount, myStatus, facepile } = await getEventRsvpState(id, user?.id ?? null);
+  const spotsLeft = event.capacity != null ? Math.max(0, event.capacity - goingCount) : null;
+  const isFull = spotsLeft === 0;
 
   const hostName = event.host?.full_name ?? 'Club Hub';
   const hostAvatar = event.host?.avatar_url ?? null;
@@ -126,8 +134,9 @@ export default async function EventDetailsPage({
             <div className="pt-8 border-t border-stone-200 dark:border-white/5">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-lg text-stone-900 dark:text-white">Who&apos;s going</h3>
+                <span className="text-sm font-bold text-stone-500 dark:text-stone-400">{goingCount} going</span>
               </div>
-              <p className="text-stone-500 dark:text-stone-400 text-sm font-medium">Be the first to RSVP.</p>
+              <AttendeesFacepile attendees={facepile} totalCount={goingCount} />
             </div>
           </div>
 
@@ -141,10 +150,25 @@ export default async function EventDetailsPage({
                     <h2 className="text-4xl font-black text-stone-900 dark:text-white">$0</h2>
                   </div>
                   <div className="text-right">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-400 text-xs font-bold border border-green-200 dark:border-green-900/50">
-                      <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                      {event.capacity ? `${event.capacity} spots total` : 'Open'}
-                    </div>
+                    {spotsLeft === null ? (
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-400 text-xs font-bold border border-green-200 dark:border-green-900/50">
+                        <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        Open
+                      </div>
+                    ) : spotsLeft === 0 ? (
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 dark:bg-red-900/20 text-red-700 dark:text-red-400 text-xs font-bold border border-red-200 dark:border-red-900/50">
+                        Full
+                      </div>
+                    ) : spotsLeft <= 5 ? (
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 text-xs font-bold border border-amber-200 dark:border-amber-900/50">
+                        Only {spotsLeft} left
+                      </div>
+                    ) : (
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-400 text-xs font-bold border border-green-200 dark:border-green-900/50">
+                        <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        {spotsLeft} spots left
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -186,13 +210,12 @@ export default async function EventDetailsPage({
                 </div>
 
                 <div className="space-y-3">
-                  {/* TODO: RSVPButton — wired by the RSVP feature */}
-                  <button
-                    disabled
-                    className="w-full py-4 rounded-xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 font-bold text-lg opacity-50 cursor-not-allowed flex items-center justify-center gap-2"
-                  >
-                    RSVP
-                  </button>
+                  <RsvpButton
+                    eventId={event.id}
+                    initialStatus={myStatus}
+                    userSignedIn={!!user}
+                    isFull={isFull}
+                  />
                   <button className="w-full py-3 rounded-xl bg-stone-100 dark:bg-white/5 text-stone-600 dark:text-stone-300 font-bold hover:bg-stone-200 dark:hover:bg-white/10 transition-colors">
                     Add to Calendar
                   </button>
