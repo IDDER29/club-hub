@@ -83,6 +83,44 @@ export async function getEventRsvpState(
   return { goingCount: goingIds.length, myStatus, facepile };
 }
 
+export type MyRsvp = {
+  rsvpId: string;
+  status: "going" | "cancelled";
+  event: Pick<
+    Event,
+    "id" | "title" | "starts_at" | "ends_at" | "location" | "cover_image_url"
+  >;
+};
+
+/** All of a member's RSVPs with their event, newest event first. */
+export async function getMyRsvps(userId: string): Promise<MyRsvp[]> {
+  const supabase = await createClient();
+  const { data: rsvps } = await supabase
+    .from("rsvps")
+    .select("id, status, event_id")
+    .eq("user_id", userId);
+  if (!rsvps || rsvps.length === 0) return [];
+
+  const eventIds = rsvps.map((r) => r.event_id);
+  const { data: events } = await supabase
+    .from("events")
+    .select("id, title, starts_at, ends_at, location, cover_image_url")
+    .in("id", eventIds);
+
+  const eMap = new Map((events ?? []).map((e) => [e.id, e]));
+  return rsvps
+    .map((r) => {
+      const event = eMap.get(r.event_id);
+      if (!event) return null;
+      return { rsvpId: r.id, status: r.status, event };
+    })
+    .filter((x): x is MyRsvp => x !== null)
+    .sort(
+      (a, b) =>
+        new Date(b.event.starts_at).getTime() - new Date(a.event.starts_at).getTime(),
+    );
+}
+
 export const getEventById = cache(
   async (id: string): Promise<EventWithHost | null> => {
     if (!id || !UUID_RE.test(id)) return null;
