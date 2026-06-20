@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { createPoll } from "./actions";
 
@@ -11,6 +11,14 @@ export default function CreatePollModal({ onClose }: { onClose: () => void }) {
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   const setOption = (i: number, val: string) =>
     setOptions((opts) => opts.map((o, idx) => (idx === i ? val : o)));
@@ -41,15 +49,25 @@ export default function CreatePollModal({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-      <div className="bg-surface-light dark:bg-surface-dark rounded-[2.5rem] w-full max-w-lg p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div
+      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="create-poll-title"
+        onClick={(e) => e.stopPropagation()}
+        className="bg-surface-light dark:bg-surface-dark rounded-[2.5rem] w-full max-w-lg p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
+      >
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-black text-stone-900 dark:text-white">New Poll</h2>
+          <h2 id="create-poll-title" className="text-2xl font-black text-stone-900 dark:text-white">New Poll</h2>
           <button
             onClick={onClose}
+            aria-label="Close"
             className="p-2 rounded-full text-stone-400 hover:bg-stone-100 dark:hover:bg-white/5"
           >
-            <span className="material-symbols-outlined">close</span>
+            <span className="material-symbols-outlined" aria-hidden="true">close</span>
           </button>
         </div>
 

@@ -53,10 +53,11 @@ export default function UserNav() {
     <div className="flex items-center gap-3">
       <Link
         href="/hub/my-rsvps"
+        aria-label="My RSVPs"
         title="My RSVPs"
         className="p-2 rounded-full text-slate-500 hover:text-primary hover:bg-primary/5 transition-colors"
       >
-        <span className="material-symbols-outlined text-xl">event_available</span>
+        <span className="material-symbols-outlined text-xl" aria-hidden="true">event_available</span>
       </Link>
       <span className="hidden lg:block text-sm font-bold text-slate-700 dark:text-slate-200 max-w-[10rem] truncate">
         {name}
@@ -77,10 +78,11 @@ export default function UserNav() {
       <form action={signOut}>
         <button
           type="submit"
+          aria-label="Sign out"
           title="Sign out"
           className="p-2 rounded-full text-slate-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors"
         >
-          <span className="material-symbols-outlined text-xl">logout</span>
+          <span className="material-symbols-outlined text-xl" aria-hidden="true">logout</span>
         </button>
       </form>
     </div>

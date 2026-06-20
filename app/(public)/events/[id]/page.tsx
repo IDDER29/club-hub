@@ -56,11 +56,11 @@ export default async function EventDetailsPage({
             <span>Back to Hub</span>
           </Link>
           <div className="flex gap-2">
-            <button className="p-2.5 bg-white dark:bg-surface-dark rounded-full border border-stone-200 dark:border-white/10 text-stone-500 hover:text-primary transition-colors shadow-sm">
-              <span className="material-symbols-outlined text-[20px] block">share</span>
+            <button aria-label="Share event" className="p-2.5 bg-white dark:bg-surface-dark rounded-full border border-stone-200 dark:border-white/10 text-stone-500 hover:text-primary transition-colors shadow-sm">
+              <span className="material-symbols-outlined text-[20px] block" aria-hidden="true">share</span>
             </button>
-            <button className="p-2.5 bg-white dark:bg-surface-dark rounded-full border border-stone-200 dark:border-white/10 text-stone-500 hover:text-red-500 transition-colors shadow-sm">
-              <span className="material-symbols-outlined text-[20px] block">favorite</span>
+            <button aria-label="Save event" className="p-2.5 bg-white dark:bg-surface-dark rounded-full border border-stone-200 dark:border-white/10 text-stone-500 hover:text-red-500 transition-colors shadow-sm">
+              <span className="material-symbols-outlined text-[20px] block" aria-hidden="true">favorite</span>
             </button>
           </div>
         </nav>
