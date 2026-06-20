@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Club Hub & Admin — a language-club web app with a public site (landing, student hub, event details, about) and an admin portal (dashboard, event creation, polls). Migrated from a Vite SPA to **Next.js App Router**; all page content is still static/presentational (no backend or data layer yet).
+Club Hub & Admin — a language-club web app with a public site (landing, student hub, event details, about) and an admin portal (dashboard, event creation, polls). **Next.js App Router** front end backed by **Supabase** (Postgres + Auth + RLS). Events, RSVPs, and polls are wired end-to-end; auth is Google OAuth with an email-allowlist for admin access. Needs a Supabase project + env vars to run — see `docs/GO-LIVE.md`.
 
 ## Commands
 
@@ -37,7 +37,17 @@ npm run lint       # ESLint (next lint)
 - Plugins enabled: `@tailwindcss/forms`, `@tailwindcss/typography`, `@tailwindcss/container-queries`.
 - Icons: `<span className="material-symbols-outlined">name</span>`; add `filled-icon` for the filled variant.
 
+## Data layer & auth (Supabase)
+
+- **Clients** (`lib/supabase/`): `server.ts` (`@supabase/ssr` `createServerClient`, for Server Components/Actions/Route Handlers), `client.ts` (`createBrowserClient`, for `'use client'`), `admin.ts` (service-role, **server-only**, RLS-bypass — avoid unless necessary). `middleware.ts` refreshes the session on every request (calls `getUser()`).
+- **Auth**: Google OAuth. `app/auth/actions.ts` (`signInWithGoogle`/`signOut`), `app/auth/callback/route.ts` (code exchange, open-redirect-guarded `next`). A signup trigger auto-creates a `public.profiles` row. Admin = email in `ADMIN_EMAILS` via `lib/auth/isAdmin.ts`; `app/admin/layout.tsx` is a server gate that redirects non-admins.
+- **Schema & RLS** live in `supabase/migrations/` (tables: profiles, events, rsvps, polls, poll_options, poll_votes; `is_admin()` SQL fn; `poll_vote_counts` security-definer view). Every admin mutation is guarded both in the server action (`isAdmin`) and by RLS. `lib/types/database.ts` is **hand-authored** to match the migrations — keep it in sync (or regenerate via `npm run db:types` once a project is linked).
+- **Data access by feature**: `lib/events/queries.ts`, `lib/polls/queries.ts`, `lib/admin/dashboard.ts`; server actions in `app/admin/actions.ts`, `app/admin/polls/actions.ts`, `app/(public)/events/actions.ts`, `app/(public)/hub/actions.ts`. Actions call `revalidatePath` after writes.
+- **Env**: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`, `ADMIN_EMAILS`, `SUPABASE_SERVICE_ROLE_KEY` (see `.env.example`). `ADMIN_EMAILS` (env, for Next.js) and the `app.admin_emails` Postgres parameter (for RLS) must be kept in sync.
+
 ## Notes
 
-- Pages render hardcoded content — the poll/event/dashboard data is not wired to any store or API. Making a feature functional means adding state/persistence end-to-end.
-- Remote images currently use raw `<div style={{backgroundImage}}>` / `<img>` with `lh3.googleusercontent.com` URLs (allowed in `next.config.mjs` `remotePatterns`). They are **not** yet migrated to `next/image`.
+- **Tests**: `npm test` (Vitest) covers pure logic (`isAdmin`, event formatters). `server-only` is stubbed in `vitest.config.ts`.
+- **Docs**: product/planning in `docs/` (`VISION.md`, `PRD.md`, `plans/`); deployment steps in `docs/GO-LIVE.md`.
+- v1 conventions: event times display in **UTC** (`lib/events/format.ts`); polls close only via the admin "Close Poll" action; event cover images use a default URL (no upload yet).
+- Remote images use raw `<div style={{backgroundImage}}>` / `<img>` (lint warnings are intentional for arbitrary remote covers) or `next/image` for Google avatars (`lh3.googleusercontent.com`, allowed in `next.config.mjs`).
