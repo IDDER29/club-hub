@@ -1,7 +1,11 @@
-import React from 'react';
-import Link from 'next/link';
+import { getUpcomingEvents } from '@/lib/events/queries';
+import EventCard from '@/components/events/EventCard';
+import EventsEmptyState from '@/components/events/EventsEmptyState';
 
-const StudentHubPage: React.FC = () => {
+export const revalidate = 60;
+
+export default async function StudentHubPage() {
+  const events = await getUpcomingEvents();
   return (
     <div className="flex-1 flex flex-col items-center w-full min-h-screen pb-20 bg-background-light dark:bg-background-dark font-display text-stone-900 dark:text-stone-100">
       <div className="w-full max-w-[1280px] px-4 md:px-10 py-8 flex flex-col gap-12">
@@ -88,97 +92,15 @@ const StudentHubPage: React.FC = () => {
                     </button>
                 </div>
 
-                <div className="flex flex-col gap-4">
-                    {/* Session Card 1 - Highlighted */}
-                    <Link href="/events/1" className="group relative flex flex-col md:flex-row gap-6 p-6 rounded-[2.5rem] bg-surface-light dark:bg-surface-dark shadow-card hover:shadow-card-hover transition-all duration-300 border border-stone-100 dark:border-white/5 overflow-hidden">
-                        <div className="absolute top-0 left-0 w-1 h-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
-
-                        {/* Image */}
-                        <div className="md:w-56 h-48 md:h-auto rounded-[1.5rem] overflow-hidden shrink-0 relative">
-                             <div
-                                className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                                style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuCatw6E8MqEhu5LbYGuYOJwAz3lDs2OoJt1g-rEeKDih9SJIKF9bFd8OShvpgIntqV2X8HWgGE6xEORGfH_kuWbhFY5njAL1ntrqVN8mXVCXhGsio9G7t1paJOMFXzhn8TGp_k4N1_N7DGBzPKSiHkvzYw963jFXkUKmapApEBvkvRHcEmMWzXaXcTE3oKUEgtgTYqH0N01pMt-WRHutZ07X14wvpqJvLNnK5A3JseOimtr5E_S1T8lUz7zTr88qsu_Dtp0CFMMtoM")'}}
-                            ></div>
-                            <div className="absolute top-3 left-3 bg-white/90 dark:bg-black/80 backdrop-blur text-stone-900 dark:text-white text-xs font-bold px-3 py-1 rounded-lg shadow-sm">
-                                Tomorrow
-                            </div>
-                        </div>
-
-                        {/* Content */}
-                        <div className="flex flex-col justify-between py-1 flex-1 gap-4">
-                            <div>
-                                <div className="flex justify-between items-start mb-2">
-                                    <div className="flex items-center gap-2 text-secondary font-bold text-xs uppercase tracking-wide">
-                                        <span className="size-2 rounded-full bg-secondary"></span>
-                                        Beginner Friendly
-                                    </div>
-                                    <span className="material-symbols-outlined text-stone-300 group-hover:text-primary transition-colors transform group-hover:translate-x-1 group-hover:-translate-y-1">arrow_outward</span>
-                                </div>
-                                <h3 className="font-bold text-2xl text-stone-900 dark:text-white mb-2 group-hover:text-primary transition-colors">Coffee & Conversation</h3>
-                                <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-sm font-medium text-stone-500 dark:text-stone-400">
-                                    <span className="flex items-center gap-1.5"><span className="material-symbols-outlined text-[18px]">schedule</span> 10:00 AM - 11:30 AM</span>
-                                    <span className="flex items-center gap-1.5"><span className="material-symbols-outlined text-[18px]">location_on</span> Student Center</span>
-                                </div>
-                            </div>
-
-                            <div className="flex items-center justify-between pt-4 border-t border-stone-100 dark:border-white/5">
-                                <div className="flex items-center gap-3">
-                                    <div className="flex -space-x-3">
-                                        {[1,2,3].map(i => (
-                                            <div key={i} className="size-8 rounded-full border-2 border-white dark:border-stone-800 bg-stone-300 bg-cover" style={{backgroundImage: `url("https://lh3.googleusercontent.com/aida-public/AB6AXuAtOz5B1wUEHJdYec8SnYaAbnl9ZwDJMb2RT8VSyHdaSNnf_X5h4cRuafJU6XaK0hXj7bSJsW_Gsq9YIMl1MxuNPa_mPcSxR9JS02fP7tGHIWeOS4LhHL9CWhN2rcz7K1SD5qj0aBFQWFF8b7K0gskzUYbeEo16mcR2zJbaRB-IM0VOsDioUkZ7gs3judMOgJJ2aTY-RFpR38j3UKZAG3GHDFHLsvfg8Za1aF9rdLH7cw0QfKK7tl0R25GhfvDch68iUMzYg5JjxBg")`}}></div>
-                                        ))}
-                                    </div>
-                                    <span className="text-xs font-bold text-stone-500 dark:text-stone-400">+12 attending</span>
-                                </div>
-                                <span className="text-sm font-bold text-primary opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">Reserve Spot</span>
-                            </div>
-                        </div>
-                    </Link>
-
-                    {/* Session Card 2 */}
-                    <Link href="/events/1" className="group relative flex flex-col md:flex-row gap-6 p-6 rounded-[2.5rem] bg-surface-light dark:bg-surface-dark shadow-card hover:shadow-card-hover transition-all duration-300 border border-stone-100 dark:border-white/5 overflow-hidden">
-                        <div className="absolute top-0 left-0 w-1 h-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
-
-                        <div className="md:w-56 h-48 md:h-auto rounded-[1.5rem] overflow-hidden shrink-0 relative">
-                             <div
-                                className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                                style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuBGcCx28qxISUq0HP7B54vFRMSj6xz5ZIJbpixIv6OepCUTmot4v7tGyibtBJZtEBaFScWfraS4Iil4G7znYrwDLGpkntJ6KuiaFExwJB-s3veEMHgSEC86bjakC8SQRh8ThIc-5EOS7HzKWvOpUb2Bon4D_i8qZpJze14UjNvf7P-oJ3D-EO5A0DonVvRBOutJQusqoFete_vzPlLckSje4qmuiznfGhnnsff7sQwDjyt9KLfOArGZCt8RliPUO4DwAUD6YO7ZtVY")'}}
-                            ></div>
-                             <div className="absolute top-3 left-3 bg-white/90 dark:bg-black/80 backdrop-blur text-stone-900 dark:text-white text-xs font-bold px-3 py-1 rounded-lg shadow-sm">
-                                Friday
-                            </div>
-                        </div>
-
-                        <div className="flex flex-col justify-between py-1 flex-1 gap-4">
-                            <div>
-                                <div className="flex justify-between items-start mb-2">
-                                    <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wide">
-                                        <span className="size-2 rounded-full bg-primary"></span>
-                                        All Levels
-                                    </div>
-                                    <span className="material-symbols-outlined text-stone-300 group-hover:text-primary transition-colors transform group-hover:translate-x-1 group-hover:-translate-y-1">arrow_outward</span>
-                                </div>
-                                <h3 className="font-bold text-2xl text-stone-900 dark:text-white mb-2 group-hover:text-primary transition-colors">Game Night Edition</h3>
-                                <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-sm font-medium text-stone-500 dark:text-stone-400">
-                                    <span className="flex items-center gap-1.5"><span className="material-symbols-outlined text-[18px]">schedule</span> 6:00 PM - 8:00 PM</span>
-                                    <span className="flex items-center gap-1.5"><span className="material-symbols-outlined text-[18px]">location_on</span> Hall B</span>
-                                </div>
-                            </div>
-
-                            <div className="flex items-center justify-between pt-4 border-t border-stone-100 dark:border-white/5">
-                                <div className="flex items-center gap-3">
-                                    <div className="flex -space-x-3">
-                                        {[1,2,3].map(i => (
-                                            <div key={i} className="size-8 rounded-full border-2 border-white dark:border-stone-800 bg-stone-300 bg-cover" style={{backgroundImage: `url("https://lh3.googleusercontent.com/aida-public/AB6AXuDmpY6gLFIeAQAJ0nVCweXKs7lC83U9D87V84g1SCPghgaDMXtTmBhIpOa6JbdP5Gu4wnUME2e7fV9YZDAzGsouj4JLYl6brc8G81Siv3BNhQ2SSCCFYoErOgBIe7SQYBanmvbO-h9Rlmxd2AkGbsFGRuzIXJjv4aFX1m1kQ5-At_sJye1GcjpD9BQaF7kiLMnG8cZof1yL7x3VVMaKuqPSzfrXnXMYhgy_jI-9uQ5YOVBokj_1em6xfRr1DdAdYAI_SMaLHg2KnsM")`}}></div>
-                                        ))}
-                                    </div>
-                                    <span className="text-xs font-bold text-stone-500 dark:text-stone-400">+24 attending</span>
-                                </div>
-                                <span className="text-sm font-bold text-primary opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">Reserve Spot</span>
-                            </div>
-                        </div>
-                    </Link>
-                </div>
+                {events.length === 0 ? (
+                  <EventsEmptyState />
+                ) : (
+                  <div className="flex flex-col gap-4">
+                    {events.map((event) => (
+                      <EventCard key={event.id} event={event} />
+                    ))}
+                  </div>
+                )}
             </div>
         </div>
 
@@ -220,6 +142,4 @@ const StudentHubPage: React.FC = () => {
       </div>
     </div>
   );
-};
-
-export default StudentHubPage;
+}

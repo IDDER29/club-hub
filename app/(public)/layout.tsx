@@ -57,7 +57,6 @@ export default function PublicLayout({
               <nav className="flex gap-2">
                 <NavLink to="/">Home</NavLink>
                 <NavLink to="/hub">Sessions</NavLink>
-                <NavLink to="/events/1">Events</NavLink>
                 <NavLink to="/about">About</NavLink>
                 <NavLink to="/admin/dashboard">Admin</NavLink>
               </nav>
@@ -99,7 +98,7 @@ export default function PublicLayout({
                 <div className="flex flex-col gap-2 text-sm text-slate-500 dark:text-slate-400">
                   <Link href="/" className="hover:text-primary transition-colors">Home</Link>
                   <Link href="/hub" className="hover:text-primary transition-colors">Sessions</Link>
-                  <Link href="/events/1" className="hover:text-primary transition-colors">Events</Link>
+                  <Link href="/hub" className="hover:text-primary transition-colors">Events</Link>
                   <Link href="/about" className="hover:text-primary transition-colors">Mission</Link>
                 </div>
               </div>

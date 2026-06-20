@@ -1,7 +1,11 @@
-import React from 'react';
 import Link from 'next/link';
+import { getUpcomingEvents } from '@/lib/events/queries';
+import HappeningNowCard from '@/components/events/HappeningNowCard';
 
-const LandingPage: React.FC = () => {
+export const revalidate = 60;
+
+export default async function LandingPage() {
+  const upcomingEvents = await getUpcomingEvents({ limit: 1 });
   return (
     <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-20 animate-fade-in text-[#1c160d] dark:text-white pb-24">
 
@@ -81,35 +85,8 @@ const LandingPage: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-              {/* Event Card (Wide) */}
-              <div className="lg:col-span-8 group relative bg-stone-900 rounded-[3rem] overflow-hidden min-h-[400px] shadow-card hover:shadow-2xl transition-all duration-500">
-                  <div
-                    className="absolute inset-0 bg-cover bg-center opacity-60 group-hover:opacity-50 group-hover:scale-105 transition-all duration-700"
-                    style={{backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCPAu5soJ_BlzHa-7kZgJQpmwQt_nEqRsPrxDsI9_YD1nAFXg3h-e8AHd7G49JK7rh5elXNXBQ_R-9-UDZAlXAs7Y2PQa8Dm3Hc_j-S9LT_lh5RaXCOZb6zaCe2dUkW_A20IotGV5tTpWmg8ekqzoUBP7q1yEmseZ-VYupdPJMKfZdnEx1FMPkLbvWudvyTS1d5mlPY2UdZe9-87UdDQ2ElTvOig3OBazAQjxlR1A8GEGn6bQTwGenIhpPYX7QMn4z5CaGuvSA6jpY')"}}
-                  ></div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
-
-                  <div className="absolute inset-0 p-8 flex flex-col justify-between text-white">
-                      <div className="flex justify-between items-start">
-                          <span className="bg-primary text-[#1c160d] px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider shadow-lg">
-                              Next Up
-                          </span>
-                          <div className="bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 flex items-center gap-2">
-                              <span className="material-symbols-outlined text-sm">group</span>
-                              <span className="text-xs font-bold">+24 Going</span>
-                          </div>
-                      </div>
-
-                      <div>
-                          <p className="text-primary font-bold uppercase tracking-wider mb-2">Tomorrow • 5:00 PM</p>
-                          <h3 className="text-4xl md:text-5xl font-black mb-4 leading-none">Future Tech & AI Conversation</h3>
-                          <div className="flex items-center gap-4">
-                              <button className="bg-white text-stone-900 px-8 py-3 rounded-full font-bold hover:bg-stone-200 transition-colors">RSVP Now</button>
-                              <span className="text-sm font-medium opacity-80">Room 302, Learning Center</span>
-                          </div>
-                      </div>
-                  </div>
-              </div>
+              {/* Event Card (Wide) — wired to the nearest upcoming event */}
+              <HappeningNowCard event={upcomingEvents[0] ?? null} />
 
               {/* Poll Card (Narrow) */}
               <div className="lg:col-span-4 bg-stone-100 dark:bg-[#1c1917] rounded-[3rem] p-8 border border-stone-200 dark:border-white/5 flex flex-col relative overflow-hidden group hover:border-primary/30 transition-colors">
@@ -254,6 +231,4 @@ const LandingPage: React.FC = () => {
        </section>
     </div>
   );
-};
-
-export default LandingPage;
+}
