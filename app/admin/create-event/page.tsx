@@ -1,10 +1,14 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState, useActionState } from 'react';
 import Link from 'next/link';
+import { createEvent, type CreateEventState } from '@/app/admin/actions';
 
-const CreateEvent: React.FC = () => {
+const initialState: CreateEventState = { fieldErrors: {} };
+
+export default function CreateEvent() {
   const [coverIndex, setCoverIndex] = useState(0);
+  const [state, formAction, isPending] = useActionState(createEvent, initialState);
   const covers = [
      "https://lh3.googleusercontent.com/aida-public/AB6AXuBuWXMu5n8GD0TO6qYVL6-bs532q6l1Y8xO2ps88JJFbrjR0Q2NYyRZ7RcgFRDDrVP4ldkRvlvKAX13uKHV_0llrBrEhCOVYAziRFECCy3HhEQciPG1Wyooqc94yVS9wob_0HxQVcufnCmi2AQpIHrq3tJMFS__VENwpaYby7KZ9bN7jCX1r2A0FAasGxivAmP3nDjO2ewebFrFqQBA4HPwDq8-g4YDP86ysZpFOR-Suz9M12YgACKGl57Fd61TBO8EP6ZPJevrCSk",
      "https://lh3.googleusercontent.com/aida-public/AB6AXuCzCVwvbqtlFOmFbkRE3bYDsLGnY6--be-GnT9j5gllwIH0BlC3NAdQGareVPxwhcgFqDK6Gud-SDU05v2eILMZ8Sgm4XoJw4ymVYF0RiApk2mT3TskwwEZ2zAN6czJ_gnxa1ZUOyl6vqvgD4Rx6sph6fZ2DVDroiySp9taiE2FnIwaeMP84nD6m9c3CoDksA-OhFa6JIItSGjjkWo_VTPVxNcuvSFZbT5ClGtR2qw_ZgC8wJ07CrsFAr2mL5sCtR-cPxg2IafTkuo",
@@ -17,6 +21,13 @@ const CreateEvent: React.FC = () => {
        <div className="fixed top-0 inset-x-0 h-[500px] bg-gradient-to-b from-stone-200/40 via-stone-100/20 to-transparent dark:from-stone-900/40 dark:via-background-dark/0 pointer-events-none -z-10" />
 
        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 md:pt-10">
+        <form action={formAction}>
+          <input type="hidden" name="coverImageUrl" value={covers[coverIndex]} />
+          {state.serverError && (
+            <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-600 dark:text-red-400 text-sm font-bold">
+              {state.serverError}
+            </div>
+          )}
 
           {/* Admin Toolbar (Floating) */}
           <nav className="flex items-center justify-between mb-8 sticky top-6 z-40 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md p-2 rounded-full border border-stone-200 dark:border-white/10 shadow-lg">
@@ -25,9 +36,15 @@ const CreateEvent: React.FC = () => {
              </Link>
              <div className="flex items-center gap-2">
                  <span className="text-xs font-bold uppercase tracking-wider text-stone-400 mr-2 hidden sm:block">Draft Mode</span>
-                 <button className="px-6 py-2.5 bg-stone-900 dark:bg-white text-white dark:text-stone-900 rounded-full text-sm font-bold shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[18px]">rocket_launch</span>
-                    Publish
+                 <button
+                    type="submit"
+                    disabled={isPending}
+                    className="px-6 py-2.5 bg-stone-900 dark:bg-white text-white dark:text-stone-900 rounded-full text-sm font-bold shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
+                 >
+                    <span className={`material-symbols-outlined text-[18px] ${isPending ? 'animate-spin' : ''}`}>
+                      {isPending ? 'progress_activity' : 'rocket_launch'}
+                    </span>
+                    {isPending ? 'Publishing…' : 'Publish'}
                  </button>
              </div>
           </nav>
@@ -65,6 +82,7 @@ const CreateEvent: React.FC = () => {
                 <div className="space-y-6">
                    <div className="relative group">
                        <textarea
+                           name="title"
                            className="w-full bg-transparent border-none p-0 text-4xl md:text-5xl font-black text-stone-900 dark:text-white leading-[1.1] tracking-tight placeholder:text-stone-300 dark:placeholder:text-stone-700 resize-none focus:ring-0"
                            placeholder="Untitled Event Name"
                            rows={2}
@@ -73,6 +91,9 @@ const CreateEvent: React.FC = () => {
                            <span className="material-symbols-outlined">edit</span>
                        </div>
                    </div>
+                   {state.fieldErrors.title && (
+                     <p className="text-red-500 text-xs font-bold -mt-2">{state.fieldErrors.title}</p>
+                   )}
 
                    <div className="flex items-center gap-6 p-4 bg-surface-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-white/5 w-fit">
                       <div className="flex items-center gap-3">
@@ -103,6 +124,7 @@ const CreateEvent: React.FC = () => {
                     </div>
                     <div className="bg-surface-light dark:bg-surface-dark rounded-[2rem] p-6 border border-stone-200 dark:border-white/5 shadow-sm min-h-[300px]">
                          <textarea
+                            name="description"
                             className="w-full h-full bg-transparent border-none focus:ring-0 text-lg text-stone-600 dark:text-stone-300 leading-relaxed font-medium placeholder:text-stone-300 resize-none"
                             placeholder="Write your event story here... What should students expect?"
                             rows={12}
@@ -151,7 +173,7 @@ const CreateEvent: React.FC = () => {
                          </div>
                          <div className="text-right">
                              <label className="text-stone-500 font-bold uppercase text-xs tracking-wider mb-1 block">Capacity</label>
-                             <input type="number" placeholder="∞" className="w-16 bg-stone-100 dark:bg-white/5 border-none rounded-lg py-1 px-2 text-right font-bold text-stone-900 dark:text-white focus:ring-primary/50" />
+                             <input type="number" name="capacity" min="1" placeholder="∞" className="w-16 bg-stone-100 dark:bg-white/5 border-none rounded-lg py-1 px-2 text-right font-bold text-stone-900 dark:text-white focus:ring-primary/50" />
                          </div>
                       </div>
 
@@ -166,7 +188,10 @@ const CreateEvent: React.FC = () => {
                               </div>
                               <div className="flex-1">
                                   <p className="text-xs font-bold text-stone-400 uppercase mb-0.5">Date</p>
-                                  <input type="date" className="w-full bg-stone-50 dark:bg-white/5 border-none rounded-xl px-3 py-2 font-bold text-stone-900 dark:text-white focus:ring-2 focus:ring-primary/20" />
+                                  <input type="date" name="date" className="w-full bg-stone-50 dark:bg-white/5 border-none rounded-xl px-3 py-2 font-bold text-stone-900 dark:text-white focus:ring-2 focus:ring-primary/20" />
+                                  {state.fieldErrors.date && (
+                                    <p className="text-red-500 text-xs font-bold mt-1">{state.fieldErrors.date}</p>
+                                  )}
                               </div>
                           </div>
 
@@ -178,11 +203,17 @@ const CreateEvent: React.FC = () => {
                               <div className="flex-1 grid grid-cols-2 gap-2">
                                   <div>
                                      <p className="text-xs font-bold text-stone-400 uppercase mb-0.5">Start</p>
-                                     <input type="time" className="w-full bg-stone-50 dark:bg-white/5 border-none rounded-xl px-3 py-2 font-bold text-stone-900 dark:text-white focus:ring-2 focus:ring-primary/20" />
+                                     <input type="time" name="startTime" className="w-full bg-stone-50 dark:bg-white/5 border-none rounded-xl px-3 py-2 font-bold text-stone-900 dark:text-white focus:ring-2 focus:ring-primary/20" />
+                                     {state.fieldErrors.startTime && (
+                                       <p className="text-red-500 text-xs font-bold mt-1">{state.fieldErrors.startTime}</p>
+                                     )}
                                   </div>
                                   <div>
                                      <p className="text-xs font-bold text-stone-400 uppercase mb-0.5">End</p>
-                                     <input type="time" className="w-full bg-stone-50 dark:bg-white/5 border-none rounded-xl px-3 py-2 font-bold text-stone-900 dark:text-white focus:ring-2 focus:ring-primary/20" />
+                                     <input type="time" name="endTime" className="w-full bg-stone-50 dark:bg-white/5 border-none rounded-xl px-3 py-2 font-bold text-stone-900 dark:text-white focus:ring-2 focus:ring-primary/20" />
+                                     {state.fieldErrors.endTime && (
+                                       <p className="text-red-500 text-xs font-bold mt-1">{state.fieldErrors.endTime}</p>
+                                     )}
                                   </div>
                               </div>
                           </div>
@@ -194,7 +225,7 @@ const CreateEvent: React.FC = () => {
                               </div>
                               <div className="flex-1">
                                   <p className="text-xs font-bold text-stone-400 uppercase mb-0.5">Location</p>
-                                  <input type="text" placeholder="e.g. Student Union 304" className="w-full bg-stone-50 dark:bg-white/5 border-none rounded-xl px-3 py-2 font-bold text-stone-900 dark:text-white focus:ring-2 focus:ring-primary/20 placeholder:text-stone-400" />
+                                  <input type="text" name="location" placeholder="e.g. Student Union 304" className="w-full bg-stone-50 dark:bg-white/5 border-none rounded-xl px-3 py-2 font-bold text-stone-900 dark:text-white focus:ring-2 focus:ring-primary/20 placeholder:text-stone-400" />
                               </div>
                           </div>
                       </div>
@@ -234,9 +265,8 @@ const CreateEvent: React.FC = () => {
                 </div>
              </div>
           </div>
+        </form>
        </div>
     </div>
   );
-};
-
-export default CreateEvent;
+}
