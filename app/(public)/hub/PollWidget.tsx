@@ -161,6 +161,7 @@ export default function PollWidget({
         // revert
         setVoted(false);
         setMyOptionId(null);
+        setSelected(null);
         setOptions(prevOptions);
         setTotalVotes(prevTotal);
         setError(VOTE_ERRORS[res.error] ?? "Something went wrong.");

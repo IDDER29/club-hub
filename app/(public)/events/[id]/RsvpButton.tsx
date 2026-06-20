@@ -52,7 +52,8 @@ export default function RsvpButton({
     if (
       searchParams.get("rsvp") === "pending" &&
       userSignedIn &&
-      status === null
+      status === null &&
+      !isFull
     ) {
       autoFired.current = true;
       runToggle("going");
