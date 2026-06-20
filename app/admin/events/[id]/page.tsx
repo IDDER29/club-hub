@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getEventById } from "@/lib/events/queries";
 import { formatEventDate } from "@/lib/events/format";
+import { deleteEvent } from "@/app/admin/actions";
 
 type Attendee = {
   user_id: string;
@@ -72,10 +73,33 @@ export default async function AdminEventAttendees({
 
       {/* Header */}
       <div className="bg-surface-light dark:bg-surface-dark rounded-[2.5rem] p-8 border border-stone-200 dark:border-white/5 shadow-card mb-8">
-        <h1 className="text-3xl font-black text-stone-900 dark:text-white">{event.title}</h1>
-        <p className="text-stone-500 dark:text-stone-400 font-medium mt-1">
-          {formatEventDate(event.starts_at)}
-        </p>
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div className="min-w-0">
+            <h1 className="text-3xl font-black text-stone-900 dark:text-white">{event.title}</h1>
+            <p className="text-stone-500 dark:text-stone-400 font-medium mt-1">
+              {formatEventDate(event.starts_at)}
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              href={`/admin/create-event?edit=${event.id}`}
+              className="px-4 py-2 rounded-full bg-stone-100 dark:bg-white/5 text-stone-700 dark:text-stone-200 text-sm font-bold hover:bg-stone-200 dark:hover:bg-white/10 transition-colors flex items-center gap-1.5"
+            >
+              <span className="material-symbols-outlined text-[18px]">edit</span>
+              Edit
+            </Link>
+            <form action={deleteEvent}>
+              <input type="hidden" name="eventId" value={event.id} />
+              <button
+                type="submit"
+                className="px-4 py-2 rounded-full bg-red-50 dark:bg-red-900/15 text-red-600 dark:text-red-400 text-sm font-bold hover:bg-red-100 dark:hover:bg-red-900/25 transition-colors flex items-center gap-1.5"
+              >
+                <span className="material-symbols-outlined text-[18px]">delete</span>
+                Delete
+              </button>
+            </form>
+          </div>
+        </div>
         <div className="flex flex-wrap gap-6 mt-6">
           <div>
             <p className="text-3xl font-black text-primary">{goingCount}</p>
