@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -20,11 +20,26 @@ export default function AdminShell({
   const pathname = usePathname();
   const isActive = (path: string) => pathname === path;
   const initial = name.charAt(0).toUpperCase();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
     <div className="bg-background-light dark:bg-background-dark font-display text-stone-900 dark:text-stone-100 h-screen flex overflow-hidden">
-      {/* Sidebar */}
-      <aside className="w-64 bg-surface-light dark:bg-surface-dark border-r border-stone-200 dark:border-white/5 flex flex-col shrink-0 transition-colors duration-200 hidden md:flex z-20 shadow-xl shadow-stone-200/50 dark:shadow-none">
+      {/* Mobile drawer backdrop */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-black/50 md:hidden"
+          onClick={() => setSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Sidebar (static on desktop, slide-in drawer on mobile) */}
+      <aside
+        className={`w-64 bg-surface-light dark:bg-surface-dark border-r border-stone-200 dark:border-white/5 flex flex-col shrink-0 z-40 shadow-xl shadow-stone-200/50 dark:shadow-none
+          fixed inset-y-0 left-0 transform transition-transform duration-300 md:static md:translate-x-0
+          ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:flex`}
+        onClick={() => setSidebarOpen(false)}
+      >
         <div className="p-6 flex items-center gap-3">
           <div className="bg-primary/10 text-primary rounded-xl size-10 shrink-0 flex items-center justify-center">
             <span className="material-symbols-outlined">forum</span>
@@ -86,8 +101,13 @@ export default function AdminShell({
         {/* Mobile Header */}
         <header className="h-16 bg-surface-light dark:bg-surface-dark border-b border-stone-200 dark:border-white/5 flex items-center justify-between px-6 shrink-0 z-10 md:hidden">
           <div className="flex items-center gap-4">
-            <button className="text-stone-500 hover:text-stone-700 dark:text-stone-400">
-              <span className="material-symbols-outlined">menu</span>
+            <button
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={sidebarOpen}
+              className="text-stone-500 hover:text-stone-700 dark:text-stone-400 p-1"
+            >
+              <span className="material-symbols-outlined" aria-hidden="true">menu</span>
             </button>
             <h2 className="text-lg font-bold tracking-tight">Admin</h2>
           </div>
