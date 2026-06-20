@@ -14,18 +14,18 @@ export default async function PollsPage() {
       <PollsPageHeader />
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4 mb-8">
-        <div className="bg-surface-light dark:bg-surface-dark rounded-2xl p-5 border border-stone-200 dark:border-white/5 shadow-card">
-          <p className="text-3xl font-black text-stone-900 dark:text-white">{polls.length}</p>
-          <p className="text-xs font-bold uppercase tracking-wide text-stone-400 mt-1">Total Polls</p>
+      <div className="grid grid-cols-3 gap-3 sm:gap-4 mb-8">
+        <div className="bg-surface-light dark:bg-surface-dark rounded-2xl p-4 sm:p-5 border border-stone-200 dark:border-white/5 shadow-card">
+          <p className="text-2xl sm:text-3xl font-black text-stone-900 dark:text-white">{polls.length}</p>
+          <p className="text-[10px] sm:text-xs font-bold uppercase tracking-wide text-stone-400 mt-1">Total Polls</p>
         </div>
-        <div className="bg-surface-light dark:bg-surface-dark rounded-2xl p-5 border border-stone-200 dark:border-white/5 shadow-card">
-          <p className="text-3xl font-black text-primary">{activePoll ? 1 : 0}</p>
-          <p className="text-xs font-bold uppercase tracking-wide text-stone-400 mt-1">Active</p>
+        <div className="bg-surface-light dark:bg-surface-dark rounded-2xl p-4 sm:p-5 border border-stone-200 dark:border-white/5 shadow-card">
+          <p className="text-2xl sm:text-3xl font-black text-primary">{activePoll ? 1 : 0}</p>
+          <p className="text-[10px] sm:text-xs font-bold uppercase tracking-wide text-stone-400 mt-1">Active</p>
         </div>
-        <div className="bg-surface-light dark:bg-surface-dark rounded-2xl p-5 border border-stone-200 dark:border-white/5 shadow-card">
-          <p className="text-3xl font-black text-stone-900 dark:text-white">{totalVotes}</p>
-          <p className="text-xs font-bold uppercase tracking-wide text-stone-400 mt-1">Total Votes</p>
+        <div className="bg-surface-light dark:bg-surface-dark rounded-2xl p-4 sm:p-5 border border-stone-200 dark:border-white/5 shadow-card">
+          <p className="text-2xl sm:text-3xl font-black text-stone-900 dark:text-white">{totalVotes}</p>
+          <p className="text-[10px] sm:text-xs font-bold uppercase tracking-wide text-stone-400 mt-1">Total Votes</p>
         </div>
       </div>
 

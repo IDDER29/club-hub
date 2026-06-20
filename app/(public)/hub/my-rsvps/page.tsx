@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { getMyRsvps, type MyRsvp } from "@/lib/events/queries";
 import { formatEventDate, formatEventTime } from "@/lib/events/format";
 import { cancelRsvp } from "./actions";
+import ConfirmSubmitButton from "@/components/ConfirmSubmitButton";
 
 function RsvpRow({ item, past }: { item: MyRsvp; past: boolean }) {
   const { event } = item;
@@ -42,9 +43,13 @@ function RsvpRow({ item, past }: { item: MyRsvp; past: boolean }) {
         {!cancelled && !past && (
           <form action={cancelRsvp}>
             <input type="hidden" name="rsvpId" value={item.rsvpId} />
-            <button type="submit" className="text-xs font-bold text-stone-400 hover:text-red-500 transition-colors">
+            <ConfirmSubmitButton
+              confirm={`Cancel your RSVP for "${event.title}"?`}
+              pendingLabel="Cancelling…"
+              className="text-xs font-bold text-red-500 hover:text-red-600 transition-colors px-3 py-1.5 rounded-full hover:bg-red-50 dark:hover:bg-red-900/10"
+            >
               Cancel RSVP
-            </button>
+            </ConfirmSubmitButton>
           </form>
         )}
       </div>

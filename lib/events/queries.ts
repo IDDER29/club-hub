@@ -9,10 +9,12 @@ export type EventWithHost = Event & {
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** Upcoming events (starts_at >= now), soonest first. Returns [] on failure. */
+export type EventWithCount = Event & { goingCount: number };
+
+/** Upcoming events (starts_at >= now), soonest first, each with its going count. Returns [] on failure. */
 export async function getUpcomingEvents(
   options?: { limit?: number },
-): Promise<Event[]> {
+): Promise<EventWithCount[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("events")
@@ -27,7 +29,19 @@ export async function getUpcomingEvents(
     console.error("getUpcomingEvents:", error.message);
     return [];
   }
-  return data ?? [];
+  const events = data ?? [];
+  if (events.length === 0) return [];
+
+  // Tally "going" RSVPs per event in one query.
+  const counts = new Map<string, number>();
+  const { data: rsvps } = await supabase
+    .from("rsvps")
+    .select("event_id")
+    .in("event_id", events.map((e) => e.id))
+    .eq("status", "going");
+  (rsvps ?? []).forEach((r) => counts.set(r.event_id, (counts.get(r.event_id) ?? 0) + 1));
+
+  return events.map((e) => ({ ...e, goingCount: counts.get(e.id) ?? 0 }));
 }
 
 /**

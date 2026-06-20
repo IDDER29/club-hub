@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getEventById } from "@/lib/events/queries";
 import { formatEventDate } from "@/lib/events/format";
 import { deleteEvent } from "@/app/admin/actions";
+import ConfirmSubmitButton from "@/components/ConfirmSubmitButton";
 
 type Attendee = {
   user_id: string;
@@ -90,13 +91,14 @@ export default async function AdminEventAttendees({
             </Link>
             <form action={deleteEvent}>
               <input type="hidden" name="eventId" value={event.id} />
-              <button
-                type="submit"
+              <ConfirmSubmitButton
+                confirm={`Delete "${event.title}"? This also removes all its RSVPs and can't be undone.`}
+                pendingLabel="Deleting…"
                 className="px-4 py-2 rounded-full bg-red-50 dark:bg-red-900/15 text-red-600 dark:text-red-400 text-sm font-bold hover:bg-red-100 dark:hover:bg-red-900/25 transition-colors flex items-center gap-1.5"
               >
-                <span className="material-symbols-outlined text-[18px]">delete</span>
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
                 Delete
-              </button>
+              </ConfirmSubmitButton>
             </form>
           </div>
         </div>

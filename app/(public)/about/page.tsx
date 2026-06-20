@@ -178,7 +178,7 @@ const AboutPage: React.FC = () => {
                     <h2 className="text-3xl md:text-4xl font-black text-stone-900 dark:text-white mb-2">Meet the Leaders</h2>
                     <p className="text-stone-500 dark:text-stone-400 font-medium">The students making it all happen.</p>
                 </div>
-                <button className="text-primary font-bold hover:underline flex items-center gap-1">Join the Team <span className="material-symbols-outlined">arrow_forward</span></button>
+                <Link href="/login" className="text-primary font-bold hover:underline flex items-center gap-1">Join the Team <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span></Link>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">

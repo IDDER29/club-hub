@@ -1,8 +1,8 @@
 import Link from "next/link";
-import type { Event } from "@/lib/types/database";
+import type { EventWithCount } from "@/lib/events/queries";
 import { formatEventTime, formatRelativeDay } from "@/lib/events/format";
 
-export default function HappeningNowCard({ event }: { event: Event | null }) {
+export default function HappeningNowCard({ event }: { event: EventWithCount | null }) {
   if (!event) {
     return (
       <div className="lg:col-span-8 group relative bg-stone-900 rounded-[3rem] overflow-hidden min-h-[400px] flex items-center justify-center text-center p-10">
@@ -33,7 +33,7 @@ export default function HappeningNowCard({ event }: { event: Event | null }) {
             Next Up
           </span>
           <span className="text-xs font-bold uppercase tracking-wide bg-white/15 backdrop-blur px-3 py-1 rounded-full">
-            0 Going
+            {event.goingCount} Going
           </span>
         </div>
         <p className="text-sm font-medium text-white/80 mb-1">

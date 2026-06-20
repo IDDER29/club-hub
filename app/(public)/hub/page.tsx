@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { getUpcomingEvents } from '@/lib/events/queries';
 import EventCard from '@/components/events/EventCard';
 import EventsEmptyState from '@/components/events/EventsEmptyState';
@@ -25,10 +26,10 @@ export default async function StudentHubPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-transparent to-transparent"></div>
 
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-white z-10 animate-slide-up">
-            <button className="group/btn mb-6 md:mb-8 relative flex shrink-0 items-center justify-center rounded-full size-20 md:size-24 bg-white/10 backdrop-blur-md text-white transition-all hover:scale-110 hover:bg-white/20 border border-white/20 shadow-glow">
+            <div className="mb-6 md:mb-8 relative flex shrink-0 items-center justify-center rounded-full size-20 md:size-24 bg-white/10 backdrop-blur-md text-white border border-white/20 shadow-glow" aria-hidden="true">
               <span className="absolute inset-0 rounded-full border border-white/40 animate-pulse-slow opacity-50"></span>
-              <span className="material-symbols-outlined text-[40px] md:text-[48px] filled-icon ml-1 group-hover/btn:text-primary transition-colors">play_arrow</span>
-            </button>
+              <span className="material-symbols-outlined text-[40px] md:text-[48px] filled-icon ml-1">forum</span>
+            </div>
             <h1 className="text-4xl md:text-6xl font-black tracking-tight mb-4 drop-shadow-xl">Connect. Speak. Belong.</h1>
             <p className="text-lg md:text-xl font-medium max-w-xl text-stone-100/90 drop-shadow-md leading-relaxed">
               Join our vibrant community of language learners. No judgment, just conversation.
@@ -69,9 +70,9 @@ export default async function StudentHubPage() {
                         <span className="w-1.5 h-8 rounded-full bg-primary block"></span>
                         Upcoming Sessions
                     </h2>
-                    <button className="text-sm font-bold text-stone-500 hover:text-primary transition-colors flex items-center gap-1">
-                        View Calendar <span className="material-symbols-outlined text-[18px]">calendar_month</span>
-                    </button>
+                    <Link href="/hub/my-rsvps" className="text-sm font-bold text-stone-500 hover:text-primary transition-colors flex items-center gap-1">
+                        My RSVPs <span className="material-symbols-outlined text-[18px]" aria-hidden="true">event_available</span>
+                    </Link>
                 </div>
 
                 {events.length === 0 ? (

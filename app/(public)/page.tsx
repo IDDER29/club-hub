@@ -42,10 +42,10 @@ export default async function LandingPage() {
                          <span className="material-symbols-outlined text-xl group-hover:translate-x-1 transition-transform">arrow_forward</span>
                      </span>
                  </Link>
-                 <button className="px-8 py-5 rounded-full text-white font-bold text-lg hover:bg-white/10 transition-colors flex items-center gap-2">
-                    <span className="material-symbols-outlined filled-icon">play_circle</span>
-                    Watch Video
-                 </button>
+                 <Link href="/about" className="px-8 py-5 rounded-full text-white font-bold text-lg hover:bg-white/10 transition-colors flex items-center gap-2 border border-white/20">
+                    <span className="material-symbols-outlined" aria-hidden="true">info</span>
+                    Learn More
+                 </Link>
              </div>
           </div>
 
@@ -88,37 +88,29 @@ export default async function LandingPage() {
               {/* Event Card (Wide) — wired to the nearest upcoming event */}
               <HappeningNowCard event={upcomingEvents[0] ?? null} />
 
-              {/* Poll Card (Narrow) */}
-              <div className="lg:col-span-4 bg-stone-100 dark:bg-[#1c1917] rounded-[3rem] p-8 border border-stone-200 dark:border-white/5 flex flex-col relative overflow-hidden group hover:border-primary/30 transition-colors">
+              {/* Poll teaser (links to the hub where real voting happens) */}
+              <Link href="/hub" className="lg:col-span-4 bg-stone-100 dark:bg-[#1c1917] rounded-[3rem] p-8 border border-stone-200 dark:border-white/5 flex flex-col relative overflow-hidden group hover:border-primary/30 transition-colors">
                   <div className="absolute -right-10 -top-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-colors"></div>
 
                   <div className="relative z-10 flex flex-col h-full">
                       <div className="flex items-center gap-3 mb-6">
                           <div className="p-3 bg-white dark:bg-white/5 rounded-2xl shadow-sm text-primary">
-                             <span className="material-symbols-outlined text-2xl">poll</span>
+                             <span className="material-symbols-outlined text-2xl" aria-hidden="true">poll</span>
                           </div>
                           <h3 className="text-xl font-bold text-stone-900 dark:text-white">Community Vote</h3>
                       </div>
 
-                      <h4 className="text-2xl font-black text-stone-900 dark:text-white mb-6 leading-tight">What's the topic for next week?</h4>
+                      <h4 className="text-2xl font-black text-stone-900 dark:text-white mb-4 leading-tight">Help pick what we talk about next.</h4>
+                      <p className="text-stone-500 dark:text-stone-400 font-medium flex-1">
+                          New topic polls open regularly. Cast your vote on the student hub and steer the conversation.
+                      </p>
 
-                      <div className="flex-1 space-y-3">
-                          {['Global Economics', 'Sustainable Living', 'Art & Culture'].map((topic, i) => (
-                             <button key={i} className="w-full text-left p-4 rounded-2xl bg-white dark:bg-white/5 border border-stone-200 dark:border-white/5 hover:border-primary hover:shadow-md transition-all group/btn">
-                                 <div className="flex justify-between items-center">
-                                     <span className="font-bold text-stone-700 dark:text-stone-200 group-hover/btn:text-primary">{topic}</span>
-                                     <span className="w-4 h-4 rounded-full border-2 border-stone-300 dark:border-stone-600 group-hover/btn:border-primary"></span>
-                                 </div>
-                                 <div className="w-full bg-stone-100 dark:bg-white/5 h-1.5 rounded-full mt-3 overflow-hidden">
-                                     <div className="bg-primary h-full w-[45%] opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
-                                 </div>
-                             </button>
-                          ))}
-                      </div>
-
-                      <p className="text-center text-xs font-bold text-stone-400 uppercase tracking-wider mt-6">Voting closes in 12h</p>
+                      <span className="mt-6 inline-flex items-center gap-2 font-bold text-primary group-hover:gap-3 transition-all">
+                          Vote on the hub
+                          <span className="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+                      </span>
                   </div>
-              </div>
+              </Link>
           </div>
        </section>
 
@@ -197,10 +189,10 @@ export default async function LandingPage() {
                    className="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-60 transition-all duration-500"
                    style={{backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCMKy-obud-KpAyjs_lZQZp864UUp-z--mgtx27BysPY6oY9BNiCohIfdbpqQV4iJEaKfgOj2EUo2Iogfk4-KlUcic4KjqE1ma5JyrhleDgGOugGNUN6-QiWqnrdeWCF7xKjnNrnpLN1yBtEJylK4Rb-knWtd5YcfgpP1yd2UePFFz4JQn5UT2FKPE6KQjao2RxPKdJpqcSTUxDsSn4B6hyiJipI1uTqabljYU0AsPs6MuQ4xr-LRQaURdJrieV-IY9E-1sWuWqkUg')"}}
                 ></div>
-                <div className="absolute inset-0 flex items-center justify-center">
-                    <button className="h-16 w-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/30 group-hover:scale-110 transition-transform">
+                <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                    <div className="h-16 w-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/30 group-hover:scale-110 transition-transform">
                         <span className="material-symbols-outlined text-4xl filled-icon">play_arrow</span>
-                    </button>
+                    </div>
                 </div>
              </div>
 

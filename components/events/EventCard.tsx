@@ -1,8 +1,8 @@
 import Link from "next/link";
-import type { Event } from "@/lib/types/database";
+import type { EventWithCount } from "@/lib/events/queries";
 import { formatEventTime, formatRelativeDay } from "@/lib/events/format";
 
-export default function EventCard({ event }: { event: Event }) {
+export default function EventCard({ event }: { event: EventWithCount }) {
   return (
     <Link
       href={`/events/${event.id}`}
@@ -39,8 +39,8 @@ export default function EventCard({ event }: { event: Event }) {
         </div>
         <div className="mt-3 flex items-center justify-between">
           <span className="text-xs font-medium text-stone-400 flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[16px]">group</span>
-            0 attending
+            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">group</span>
+            {event.goingCount} {event.goingCount === 1 ? "attending" : "attending"}
           </span>
           <span className="text-sm font-bold text-primary flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
             Reserve spot

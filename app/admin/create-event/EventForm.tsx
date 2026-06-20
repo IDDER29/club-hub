@@ -50,7 +50,7 @@ export default function EventForm({
           <input type="hidden" name="coverImageUrl" value={covers[coverIndex]} />
           {mode === 'edit' && <input type="hidden" name="eventId" value={eventId} />}
           {state.serverError && (
-            <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-600 dark:text-red-400 text-sm font-bold">
+            <div role="alert" className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-600 dark:text-red-400 text-sm font-bold">
               {state.serverError}
             </div>
           )}
@@ -82,20 +82,22 @@ export default function EventForm({
             <div className="lg:col-span-7 flex flex-col gap-10">
               <div className="group relative rounded-[2.5rem] overflow-hidden aspect-[16/10] shadow-2xl shadow-stone-900/5 border border-stone-200 dark:border-white/5 bg-stone-100 dark:bg-white/5">
                 <img src={covers[coverIndex]} className="w-full h-full object-cover transition-transform duration-700" alt="Event Cover" />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-4">
+                <div className="absolute inset-0 bg-black/40 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-4">
+                  <span className="px-4 py-2 bg-white/20 backdrop-blur-md border border-white/30 rounded-full text-white text-xs font-bold uppercase">
+                    Choose Cover
+                  </span>
                   <div className="flex gap-2">
                     {covers.map((_, i) => (
                       <button
                         type="button"
                         key={i}
                         onClick={() => setCoverIndex(i)}
-                        className={`w-3 h-3 rounded-full ${i === coverIndex ? 'bg-white' : 'bg-white/30 hover:bg-white/60'} transition-all`}
+                        aria-label={`Cover option ${i + 1}`}
+                        aria-pressed={i === coverIndex}
+                        className={`w-4 h-4 rounded-full ${i === coverIndex ? 'bg-white' : 'bg-white/40 hover:bg-white/70'} transition-all`}
                       />
                     ))}
                   </div>
-                  <span className="px-4 py-2 bg-white/20 backdrop-blur-md border border-white/30 rounded-full text-white text-xs font-bold uppercase">
-                    Choose Cover
-                  </span>
                 </div>
               </div>
 
@@ -103,9 +105,11 @@ export default function EventForm({
                 <div className="relative group">
                   <textarea
                     name="title"
+                    aria-label="Event title (required)"
+                    aria-required="true"
                     defaultValue={initial?.title}
                     className="w-full bg-transparent border-none p-0 text-4xl md:text-5xl font-black text-stone-900 dark:text-white leading-[1.1] tracking-tight placeholder:text-stone-300 dark:placeholder:text-stone-700 resize-none focus:ring-0"
-                    placeholder="Untitled Event Name"
+                    placeholder="Untitled Event Name *"
                     rows={2}
                   />
                 </div>
@@ -147,7 +151,7 @@ export default function EventForm({
                         className="w-20 bg-stone-100 dark:bg-white/5 border-none rounded-lg py-1 px-2 text-right font-bold text-stone-900 dark:text-white focus:ring-primary/50"
                       />
                       {state.fieldErrors.capacity && (
-                        <p className="text-red-500 text-xs font-bold mt-1">{state.fieldErrors.capacity}</p>
+                        <p role="alert" className="text-red-500 text-xs font-bold mt-1">{state.fieldErrors.capacity}</p>
                       )}
                     </div>
                   </div>
@@ -160,10 +164,10 @@ export default function EventForm({
                         <span className="material-symbols-outlined text-[20px]">calendar_month</span>
                       </div>
                       <div className="flex-1">
-                        <p className="text-xs font-bold text-stone-400 uppercase mb-0.5">Date</p>
-                        <input type="date" name="date" defaultValue={initial?.date} className="w-full bg-stone-50 dark:bg-white/5 border-none rounded-xl px-3 py-2 font-bold text-stone-900 dark:text-white focus:ring-2 focus:ring-primary/20" />
+                        <p className="text-xs font-bold text-stone-400 uppercase mb-0.5">Date <span className="text-primary">*</span></p>
+                        <input type="date" name="date" aria-required="true" defaultValue={initial?.date} className="w-full bg-stone-50 dark:bg-white/5 border-none rounded-xl px-3 py-2 font-bold text-stone-900 dark:text-white focus:ring-2 focus:ring-primary/20" />
                         {state.fieldErrors.date && (
-                          <p className="text-red-500 text-xs font-bold mt-1">{state.fieldErrors.date}</p>
+                          <p role="alert" className="text-red-500 text-xs font-bold mt-1">{state.fieldErrors.date}</p>
                         )}
                       </div>
                     </div>
@@ -174,17 +178,17 @@ export default function EventForm({
                       </div>
                       <div className="flex-1 grid grid-cols-2 gap-2">
                         <div>
-                          <p className="text-xs font-bold text-stone-400 uppercase mb-0.5">Start</p>
-                          <input type="time" name="startTime" defaultValue={initial?.startTime} className="w-full bg-stone-50 dark:bg-white/5 border-none rounded-xl px-3 py-2 font-bold text-stone-900 dark:text-white focus:ring-2 focus:ring-primary/20" />
+                          <p className="text-xs font-bold text-stone-400 uppercase mb-0.5">Start <span className="text-primary">*</span></p>
+                          <input type="time" name="startTime" aria-required="true" defaultValue={initial?.startTime} className="w-full bg-stone-50 dark:bg-white/5 border-none rounded-xl px-3 py-2 font-bold text-stone-900 dark:text-white focus:ring-2 focus:ring-primary/20" />
                           {state.fieldErrors.startTime && (
-                            <p className="text-red-500 text-xs font-bold mt-1">{state.fieldErrors.startTime}</p>
+                            <p role="alert" className="text-red-500 text-xs font-bold mt-1">{state.fieldErrors.startTime}</p>
                           )}
                         </div>
                         <div>
                           <p className="text-xs font-bold text-stone-400 uppercase mb-0.5">End</p>
                           <input type="time" name="endTime" defaultValue={initial?.endTime} className="w-full bg-stone-50 dark:bg-white/5 border-none rounded-xl px-3 py-2 font-bold text-stone-900 dark:text-white focus:ring-2 focus:ring-primary/20" />
                           {state.fieldErrors.endTime && (
-                            <p className="text-red-500 text-xs font-bold mt-1">{state.fieldErrors.endTime}</p>
+                            <p role="alert" className="text-red-500 text-xs font-bold mt-1">{state.fieldErrors.endTime}</p>
                           )}
                         </div>
                       </div>

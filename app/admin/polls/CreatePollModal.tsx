@@ -73,6 +73,7 @@ export default function CreatePollModal({ onClose }: { onClose: () => void }) {
 
         <label className="block text-xs font-bold uppercase tracking-wide text-stone-400 mb-2">Question</label>
         <textarea
+          autoFocus
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="What should we discuss next?"
