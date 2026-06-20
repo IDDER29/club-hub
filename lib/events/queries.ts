@@ -26,7 +26,8 @@ export async function getUpcomingEvents(
     .limit(options?.limit ?? 20);
 
   if (error) {
-    console.error("getUpcomingEvents:", error.message);
+    // Expected until a real Supabase project is configured (see docs/GO-LIVE.md).
+    console.warn("getUpcomingEvents: could not reach Supabase —", error.message);
     return [];
   }
   const events = data ?? [];
