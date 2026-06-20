@@ -7,220 +7,139 @@ export const revalidate = 60;
 export default async function LandingPage() {
   const upcomingEvents = await getUpcomingEvents({ limit: 1 });
   return (
-    <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-20 animate-fade-in text-[#1c160d] dark:text-white pb-24">
+    <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-16 animate-fade-in text-[#1c160d] dark:text-white pb-20">
 
-       {/* 1. HERO SECTION */}
-       <section className="relative rounded-[3rem] overflow-hidden min-h-[650px] flex items-end p-6 md:p-10 shadow-2xl shadow-stone-900/20 group">
-          {/* Background Image with Parallax-like scaling */}
-          <div
-             className="absolute inset-0 bg-cover bg-center transition-transform duration-[2s] group-hover:scale-105"
-             style={{backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuAvdfG3_xWx7RA86SmLscOyZZoY7J_6oNt1ejtvYl5DobKUizzhsBDa5l6KH3JNx71NRIWW5dvKHg-R6xJCpfIscDvbPijTao_bqtLwAoQ1_iI5PiOtsG9Sz925D59dxLvxG0lPTENGUSL_qmDpOj2QlMQj3Lrb797HHv-5aKjSqOpVoeRHQBXAjTRwOgj5rn3ETD5AvJsIoGZS37eFltqOVEy0IYJVXYwZ9RZNYK4_7rmbr2f3uCRUcpLgQxVuGmQUpIdwX-cq5Cw')"}}
-          ></div>
+      {/* 1. HERO */}
+      <section className="relative rounded-[2.5rem] md:rounded-[3rem] overflow-hidden min-h-[460px] sm:min-h-[540px] flex items-end p-6 md:p-10 shadow-2xl shadow-stone-900/20 group">
+        <div
+          className="absolute inset-0 bg-cover bg-center transition-transform duration-[2s] group-hover:scale-105"
+          style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuAvdfG3_xWx7RA86SmLscOyZZoY7J_6oNt1ejtvYl5DobKUizzhsBDa5l6KH3JNx71NRIWW5dvKHg-R6xJCpfIscDvbPijTao_bqtLwAoQ1_iI5PiOtsG9Sz925D59dxLvxG0lPTENGUSL_qmDpOj2QlMQj3Lrb797HHv-5aKjSqOpVoeRHQBXAjTRwOgj5rn3ETD5AvJsIoGZS37eFltqOVEy0IYJVXYwZ9RZNYK4_7rmbr2f3uCRUcpLgQxVuGmQUpIdwX-cq5Cw')" }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
 
-          {/* Dark Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10"></div>
-
-          {/* Content Card (Glassmorphism) */}
-          <div className="relative z-10 w-full max-w-4xl">
-             <div className="mb-6 inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white shadow-lg">
-                <span className="flex h-3 w-3 relative">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-                </span>
-                <span className="text-xs font-bold uppercase tracking-widest">Fall Registrations Open</span>
-             </div>
-
-             <h1 className="text-5xl md:text-8xl font-black text-white leading-[1.1] tracking-tight mb-8 drop-shadow-lg">
-                 Speak Freely.<br/>
-                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-300">Connect Naturally.</span>
-             </h1>
-
-             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-                 <Link href="/hub" className="group relative overflow-hidden bg-primary text-[#1c160d] px-10 py-5 rounded-full text-lg font-bold shadow-glow hover:shadow-glow-lg transition-all hover:-translate-y-1">
-                     <span className="relative z-10 flex items-center gap-3">
-                         Join the Community
-                         <span className="material-symbols-outlined text-xl group-hover:translate-x-1 transition-transform">arrow_forward</span>
-                     </span>
-                 </Link>
-                 <Link href="/about" className="px-8 py-5 rounded-full text-white font-bold text-lg hover:bg-white/10 transition-colors flex items-center gap-2 border border-white/20">
-                    <span className="material-symbols-outlined" aria-hidden="true">info</span>
-                    Learn More
-                 </Link>
-             </div>
+        <div className="relative z-10 w-full max-w-3xl">
+          <div className="mb-5 inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white">
+            <span className="flex h-2.5 w-2.5 relative" aria-hidden="true">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+            </span>
+            <span className="text-xs font-bold uppercase tracking-widest">New members welcome</span>
           </div>
 
-          {/* Stats Floater */}
-          <div className="absolute top-8 right-8 hidden md:flex flex-col gap-2">
-              <div className="bg-white/10 backdrop-blur-md border border-white/10 p-4 rounded-2xl text-white text-center">
-                  <p className="text-3xl font-black">500+</p>
-                  <p className="text-xs uppercase tracking-wider font-medium opacity-80">Members</p>
-              </div>
-              <div className="bg-white/10 backdrop-blur-md border border-white/10 p-4 rounded-2xl text-white text-center">
-                  <p className="text-3xl font-black">12</p>
-                  <p className="text-xs uppercase tracking-wider font-medium opacity-80">Languages</p>
-              </div>
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-white leading-[1.05] tracking-tight mb-5 drop-shadow-lg">
+            Speak Freely.<br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-300">Connect Naturally.</span>
+          </h1>
+          <p className="text-base sm:text-lg text-white/85 font-medium max-w-xl mb-7 leading-relaxed">
+            A student language-exchange club. Real conversation, all levels welcome — no judgment, no scripts.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 sm:items-center">
+            <Link href="/hub" className="group bg-primary hover:bg-primary-hover text-[#1c160d] px-8 py-4 rounded-full text-base sm:text-lg font-bold shadow-glow hover:shadow-glow-lg transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+              Join the Community
+              <span className="material-symbols-outlined text-xl group-hover:translate-x-1 transition-transform" aria-hidden="true">arrow_forward</span>
+            </Link>
+            <Link href="/about" className="px-7 py-4 rounded-full text-white font-bold text-base sm:text-lg hover:bg-white/10 transition-colors flex items-center justify-center gap-2 border border-white/20">
+              <span className="material-symbols-outlined" aria-hidden="true">info</span>
+              Learn More
+            </Link>
           </div>
-       </section>
+        </div>
 
-       {/* 2. INFINITE MARQUEE (Languages) */}
-       <div className="w-full overflow-hidden opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-          <div className="flex gap-12 animate-slide-left whitespace-nowrap">
-             {["English", "Español", "Français", "Deutsch", "中文", "日本語", "العربية", "Italiano", "Português", "English", "Español", "Français"].map((lang, i) => (
-                <span key={i} className="text-4xl md:text-6xl font-black text-stone-200 dark:text-stone-800 uppercase select-none">{lang}</span>
-             ))}
+        {/* Honest value chips (no fabricated numbers) */}
+        <div className="absolute top-6 right-6 hidden sm:flex flex-col gap-2">
+          <div className="bg-white/10 backdrop-blur-md border border-white/10 px-4 py-2.5 rounded-2xl text-white text-center">
+            <p className="text-sm font-black">Free to join</p>
           </div>
-       </div>
-
-       {/* 3. THE "HAPPENING NOW" BENTO GRID */}
-       <section>
-          <div className="flex items-end justify-between mb-8 px-2">
-             <div>
-                <h2 className="text-3xl md:text-5xl font-black text-stone-900 dark:text-white tracking-tight">Happening Now</h2>
-                <p className="text-lg text-stone-500 dark:text-stone-400 mt-2 font-medium">Don't miss the pulse of the club.</p>
-             </div>
-             <Link href="/hub" className="hidden md:flex items-center gap-2 text-primary font-bold hover:underline">
-                View Calendar <span className="material-symbols-outlined text-lg">calendar_month</span>
-             </Link>
+          <div className="bg-white/10 backdrop-blur-md border border-white/10 px-4 py-2.5 rounded-2xl text-white text-center">
+            <p className="text-sm font-black">All levels welcome</p>
           </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-
-              {/* Event Card (Wide) — wired to the nearest upcoming event */}
-              <HappeningNowCard event={upcomingEvents[0] ?? null} />
-
-              {/* Poll teaser (links to the hub where real voting happens) */}
-              <Link href="/hub" className="lg:col-span-4 bg-stone-100 dark:bg-[#1c1917] rounded-[3rem] p-8 border border-stone-200 dark:border-white/5 flex flex-col relative overflow-hidden group hover:border-primary/30 transition-colors">
-                  <div className="absolute -right-10 -top-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-colors"></div>
-
-                  <div className="relative z-10 flex flex-col h-full">
-                      <div className="flex items-center gap-3 mb-6">
-                          <div className="p-3 bg-white dark:bg-white/5 rounded-2xl shadow-sm text-primary">
-                             <span className="material-symbols-outlined text-2xl" aria-hidden="true">poll</span>
-                          </div>
-                          <h3 className="text-xl font-bold text-stone-900 dark:text-white">Community Vote</h3>
-                      </div>
-
-                      <h4 className="text-2xl font-black text-stone-900 dark:text-white mb-4 leading-tight">Help pick what we talk about next.</h4>
-                      <p className="text-stone-500 dark:text-stone-400 font-medium flex-1">
-                          New topic polls open regularly. Cast your vote on the student hub and steer the conversation.
-                      </p>
-
-                      <span className="mt-6 inline-flex items-center gap-2 font-bold text-primary group-hover:gap-3 transition-all">
-                          Vote on the hub
-                          <span className="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
-                      </span>
-                  </div>
-              </Link>
-          </div>
-       </section>
-
-       {/* 4. VALUE PROPS (The "Why") */}
-       <section className="grid grid-cols-1 md:grid-cols-3 gap-8 py-10">
-          {[
-              { icon: 'forum', title: 'No Scripts', desc: "Forget textbooks. We speak how people actually speak. Slang included." },
-              { icon: 'diversity_3', title: 'Find Your Tribe', desc: "Connect with students from 15+ different majors. Break the bubble." },
-              { icon: 'rocket_launch', title: 'Level Up', desc: "Confidence comes from doing. Mistakes are just proof you're trying." }
-          ].map((item, i) => (
-              <div key={i} className="p-8 rounded-[2.5rem] bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-white/5 hover:border-primary/50 transition-colors group">
-                  <div className="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                      <span className="material-symbols-outlined text-3xl">{item.icon}</span>
-                  </div>
-                  <h3 className="text-2xl font-black text-stone-900 dark:text-white mb-3">{item.title}</h3>
-                  <p className="text-stone-500 dark:text-stone-400 font-medium text-lg leading-relaxed">{item.desc}</p>
-              </div>
+      {/* 2. LANGUAGE MARQUEE (theme reinforcement) */}
+      <div className="w-full overflow-hidden opacity-70 grayscale hover:grayscale-0 transition-all duration-500" aria-hidden="true">
+        <div className="flex gap-12 animate-slide-left whitespace-nowrap">
+          {['English', 'Español', 'Français', 'Deutsch', '中文', '日本語', 'العربية', 'Italiano', 'Português', 'English', 'Español', 'Français'].map((lang, i) => (
+            <span key={i} className="text-3xl md:text-5xl font-black text-stone-200 dark:text-stone-800 uppercase select-none">{lang}</span>
           ))}
-       </section>
+        </div>
+      </div>
 
-       {/* 5. SOCIAL PROOF (Wall of Love) */}
-       <section>
-          <div className="text-center max-w-2xl mx-auto mb-16">
-             <span className="text-primary font-bold uppercase tracking-widest text-sm">Vibe Check</span>
-             <h2 className="text-4xl md:text-6xl font-black text-stone-900 dark:text-white mt-3 mb-6">Life at the Club</h2>
-             <p className="text-lg text-stone-500 dark:text-stone-400">Real stories from students who found their voice and their people.</p>
+      {/* 3. HAPPENING NOW (real next event + poll teaser) */}
+      <section>
+        <div className="flex items-end justify-between mb-6 px-1">
+          <div>
+            <h2 className="text-2xl md:text-4xl font-black text-stone-900 dark:text-white tracking-tight">Happening Now</h2>
+            <p className="text-base text-stone-500 dark:text-stone-400 mt-1 font-medium">The next session and what the club is deciding.</p>
           </div>
+          <Link href="/hub" className="hidden md:flex items-center gap-2 text-primary font-bold hover:underline">
+            Browse sessions <span className="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+          </Link>
+        </div>
 
-          <div className="columns-1 md:columns-3 gap-6 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <HappeningNowCard event={upcomingEvents[0] ?? null} />
 
-             {/* Card 1: Image Tall */}
-             <div className="break-inside-avoid relative group rounded-[2.5rem] overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCci9H1BkH18r5n-Ap6-a5W2w96utatHlUd_9iOqrq06k-E7KMMlCyAkEeNdjXyEqQCAn_N2tIfyjOiZDxd3dMA--UpzOWWImDJ0aCrFP9s_Ynn9wCMBO-xluZTfOCAwGTzMfX6Iy_IEr2ue6NIA0Qd1hNxr2nzIcJEQCeqMUs4ZQQ_vHe2r4zKdJToaCw4-KwuVPWHAldDKhx2i8_cnxz_XXcQYAFoxYgU8iZfO-KOna-bmibC8EmcOFswGE4ZtXnU1mhL3H8cG_8" alt="Students" className="w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <p className="text-white font-bold text-lg">Outdoor Fridays are a vibe ☀️</p>
+          {/* Poll teaser → real voting lives on the hub */}
+          <Link href="/hub" className="lg:col-span-4 bg-stone-100 dark:bg-[#1c1917] rounded-[2.5rem] md:rounded-[3rem] p-8 border border-stone-200 dark:border-white/5 flex flex-col relative overflow-hidden group hover:border-primary/30 transition-colors">
+            <div className="absolute -right-10 -top-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-colors" aria-hidden="true"></div>
+            <div className="relative z-10 flex flex-col h-full">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="p-3 bg-white dark:bg-white/5 rounded-2xl shadow-sm text-primary">
+                  <span className="material-symbols-outlined text-2xl" aria-hidden="true">poll</span>
                 </div>
-             </div>
-
-             {/* Card 2: Quote */}
-             <div className="break-inside-avoid p-8 bg-primary text-[#1c160d] rounded-[2.5rem] flex flex-col gap-6 relative overflow-hidden">
-                <span className="material-symbols-outlined text-6xl opacity-20 absolute -top-4 -right-4 rotate-12">format_quote</span>
-                <p className="text-xl font-bold leading-relaxed relative z-10">
-                   "I was terrified of public speaking. This club gave me a safe space to fail, learn, and finally speak with confidence."
-                </p>
-                <div className="flex items-center gap-3">
-                   <div className="w-10 h-10 rounded-full bg-white/20 bg-cover bg-center" style={{backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuAAwWPsUKZf4WZK2fsZfNkt3Sl9pJUerJeV_XIoRRHoi2-zCZe7HlIPlTlPCjAbuC0As3mnph_YfF5xAKP0C1hh3n3CC2QJ_ijo8vyEauGyd0BuMHBO1bWnR3uOKjxSTfFpbWKhiX8rqDwsBhbwPCA7KOOJm9vwkDVJxUGK3okIXLmlUix3Zg6Tty2vFUocd0NkiNyAMBkaMWFa_OSsYLieP7dY-4u72kFRcmTFZPbPG_YMAECAtIQQ2Z8DdJsN3VNS14CBgrpiQzk')"}}></div>
-                   <div>
-                       <p className="font-bold text-sm">Sarah Amrani</p>
-                       <p className="text-xs opacity-70">CS Major</p>
-                   </div>
-                </div>
-             </div>
-
-             {/* Card 3: Image Short */}
-             <div className="break-inside-avoid relative group rounded-[2.5rem] overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnd9kEJaA-4kbYFzQjoZqw9JsCUwgBlbNIgWWANT8suMhp9jh6XHQbC311CCp1O5Sq8tGej7bLZAMMMpUBczTtAoH4l0bt3cmMItC8uCSfVpK8NxsbWpFJGoBjlsdVHlV0RzjDLKDXTBtf0n6ptqBtcx_Z12j0WhJaFNfo9DViWTgVV1XWiDEl7m7AqkGZfHm_b1dM2gfE2B2NcMf6yeg8rPh9aAwW1vVu7rAHadsrpbAtwC7liFbUroeRQXv86AYIaHeR0saA1Ik" alt="Discussion" className="w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-             </div>
-
-              {/* Card 4: Quote Light */}
-             <div className="break-inside-avoid p-8 bg-white dark:bg-[#2c241b] border border-stone-200 dark:border-white/5 rounded-[2.5rem] flex flex-col gap-6">
-                <p className="text-lg font-medium text-stone-600 dark:text-stone-300 leading-relaxed">
-                   "It's not just about English. It's about ideas. I've met people from 5 different majors in one week."
-                </p>
-                <div className="flex items-center gap-3">
-                   <div className="w-10 h-10 rounded-full bg-stone-200 bg-cover bg-center" style={{backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJLzjF6ns3H4WqYRNJdVbOCrS_yfz-gotltP2sSr03mD1IXAPeFF2r9Sz-syrUQa3gYfugr66YJcLf9A_XahMnHVQSshNEv0JIxrW2EGCPYKggJk4P24Tue7SMRIv1vOsaipuebmXMvmbVyZH-1B2xvup8De1CQinlf4sERo7r66ZHyUMLXumF7e2h0QthQP_B8dtrObou3QwDf1alpJglWjqL41ksVr5TUhCYsoqtKYhPnWuxsHBBZwwtNsONIHu34_pJcd62M9E')"}}></div>
-                   <div>
-                       <p className="font-bold text-sm text-stone-900 dark:text-white">Youssef B.</p>
-                       <p className="text-xs text-stone-500">Architecture</p>
-                   </div>
-                </div>
-             </div>
-
-              {/* Card 5: Video Preview */}
-              <div className="break-inside-avoid relative group rounded-[2.5rem] overflow-hidden min-h-[250px] bg-black">
-                <div
-                   className="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-60 transition-all duration-500"
-                   style={{backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCMKy-obud-KpAyjs_lZQZp864UUp-z--mgtx27BysPY6oY9BNiCohIfdbpqQV4iJEaKfgOj2EUo2Iogfk4-KlUcic4KjqE1ma5JyrhleDgGOugGNUN6-QiWqnrdeWCF7xKjnNrnpLN1yBtEJylK4Rb-knWtd5YcfgpP1yd2UePFFz4JQn5UT2FKPE6KQjao2RxPKdJpqcSTUxDsSn4B6hyiJipI1uTqabljYU0AsPs6MuQ4xr-LRQaURdJrieV-IY9E-1sWuWqkUg')"}}
-                ></div>
-                <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-                    <div className="h-16 w-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/30 group-hover:scale-110 transition-transform">
-                        <span className="material-symbols-outlined text-4xl filled-icon">play_arrow</span>
-                    </div>
-                </div>
-             </div>
-
-          </div>
-       </section>
-
-       {/* 6. FOOTER CTA */}
-       <section className="py-10">
-          <div className="bg-stone-900 dark:bg-white rounded-[3rem] p-10 md:p-20 text-center relative overflow-hidden group">
-              {/* Abstract blobs */}
-              <div className="absolute top-0 left-0 w-64 h-64 bg-primary/20 rounded-full blur-[100px] group-hover:bg-primary/30 transition-colors"></div>
-              <div className="absolute bottom-0 right-0 w-64 h-64 bg-purple-500/20 rounded-full blur-[100px]"></div>
-
-              <div className="relative z-10 max-w-2xl mx-auto">
-                  <h2 className="text-4xl md:text-6xl font-black text-white dark:text-stone-900 mb-8 leading-tight">
-                      Ready to start your journey?
-                  </h2>
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                      <Link href="/hub" className="px-10 py-4 bg-primary text-[#1c160d] rounded-full text-xl font-bold hover:shadow-glow hover:scale-105 transition-all">
-                          Join Next Session
-                      </Link>
-                      <Link href="/about" className="px-10 py-4 bg-transparent border-2 border-white/20 dark:border-stone-900/20 text-white dark:text-stone-900 rounded-full text-xl font-bold hover:bg-white/10 dark:hover:bg-stone-900/5 transition-all">
-                          Read our Story
-                      </Link>
-                  </div>
+                <h3 className="text-xl font-bold text-stone-900 dark:text-white">Community Vote</h3>
               </div>
+              <h4 className="text-xl md:text-2xl font-black text-stone-900 dark:text-white mb-3 leading-tight">Help pick what we talk about next.</h4>
+              <p className="text-stone-500 dark:text-stone-400 font-medium flex-1">
+                Cast your vote on the hub and steer the next session's topic.
+              </p>
+              <span className="mt-5 inline-flex items-center gap-2 font-bold text-primary group-hover:gap-3 transition-all">
+                Vote on the hub
+                <span className="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* 4. WHY (value props) */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+        {[
+          { icon: 'forum', title: 'No Scripts', desc: 'Forget textbooks. We speak how people actually speak — slang included.' },
+          { icon: 'diversity_3', title: 'Find Your People', desc: 'Connect with students across majors and backgrounds. Break the bubble.' },
+          { icon: 'rocket_launch', title: 'Level Up', desc: 'Confidence comes from doing. Mistakes are just proof you’re trying.' },
+        ].map((item, i) => (
+          <div key={i} className="p-7 rounded-[2rem] bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-white/5 hover:border-primary/40 transition-colors group">
+            <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+              <span className="material-symbols-outlined text-2xl" aria-hidden="true">{item.icon}</span>
+            </div>
+            <h3 className="text-xl font-black text-stone-900 dark:text-white mb-2">{item.title}</h3>
+            <p className="text-stone-500 dark:text-stone-400 font-medium leading-relaxed">{item.desc}</p>
           </div>
-       </section>
+        ))}
+      </section>
+
+      {/* 5. CLOSING CTA */}
+      <section>
+        <div className="bg-stone-900 dark:bg-white rounded-[2.5rem] md:rounded-[3rem] p-8 md:p-14 text-center relative overflow-hidden group">
+          <div className="absolute top-0 left-0 w-56 h-56 bg-primary/20 rounded-full blur-[90px] group-hover:bg-primary/30 transition-colors" aria-hidden="true"></div>
+          <div className="relative z-10 max-w-xl mx-auto">
+            <h2 className="text-2xl md:text-4xl font-black text-white dark:text-stone-900 mb-6 leading-tight">
+              Ready to join the conversation?
+            </h2>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Link href="/hub" className="px-8 py-3.5 bg-primary text-[#1c160d] rounded-full text-lg font-bold hover:shadow-glow hover:scale-105 transition-all">
+                See upcoming sessions
+              </Link>
+              <Link href="/about" className="px-8 py-3.5 bg-transparent border-2 border-white/20 dark:border-stone-900/20 text-white dark:text-stone-900 rounded-full text-lg font-bold hover:bg-white/10 dark:hover:bg-stone-900/5 transition-all">
+                Read our story
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
