@@ -1,11 +1,16 @@
 import { getUpcomingEvents } from '@/lib/events/queries';
 import EventCard from '@/components/events/EventCard';
 import EventsEmptyState from '@/components/events/EventsEmptyState';
-
-export const revalidate = 60;
+import { fetchOpenPoll, fetchUserVote } from '@/lib/polls/queries';
+import { getCurrentUser } from '@/lib/auth/session';
+import PollWidget from './PollWidget';
 
 export default async function StudentHubPage() {
   const events = await getUpcomingEvents();
+  const user = await getCurrentUser();
+  const poll = await fetchOpenPoll();
+  const userVoteOptionId =
+    poll && user ? await fetchUserVote(poll.poll.id, user.id) : null;
   return (
     <div className="flex-1 flex flex-col items-center w-full min-h-screen pb-20 bg-background-light dark:bg-background-dark font-display text-stone-900 dark:text-stone-100">
       <div className="w-full max-w-[1280px] px-4 md:px-10 py-8 flex flex-col gap-12">
@@ -38,34 +43,11 @@ export default async function StudentHubPage() {
             <div className="lg:col-span-4 flex flex-col gap-6">
 
                 {/* Poll Widget */}
-                <div className="bg-surface-light dark:bg-surface-dark rounded-[2rem] p-8 shadow-card border border-stone-200 dark:border-white/5 relative overflow-hidden group">
-                    {/* Decorative Blob */}
-                    <div className="absolute -top-10 -right-10 w-32 h-32 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-colors"></div>
-
-                    <div className="flex items-center justify-between mb-6 relative z-10">
-                        <div className="flex items-center gap-3">
-                            <div className="p-2.5 bg-primary/10 rounded-xl text-primary">
-                                <span className="material-symbols-outlined">poll</span>
-                            </div>
-                            <h3 className="text-xl font-bold text-stone-900 dark:text-white">Vote Next Topic</h3>
-                        </div>
-                        <span className="text-xs font-bold uppercase tracking-wide text-primary bg-primary/5 px-2 py-1 rounded-lg">Ends Tmrw</span>
-                    </div>
-
-                    <div className="space-y-3 relative z-10">
-                        <button className="w-full flex items-center justify-between p-4 rounded-xl bg-stone-50 dark:bg-surface-dark-dim hover:bg-primary/5 hover:border-primary/30 border border-stone-100 dark:border-white/5 transition-all group/opt text-left">
-                            <span className="font-bold text-stone-700 dark:text-stone-200 group-hover/opt:text-primary transition-colors">Travel Slang ✈️</span>
-                            <div className="size-5 rounded-full border-2 border-stone-300 dark:border-stone-600 group-hover/opt:border-primary group-hover/opt:bg-primary transition-all"></div>
-                        </button>
-                        <button className="w-full flex items-center justify-between p-4 rounded-xl bg-stone-50 dark:bg-surface-dark-dim hover:bg-primary/5 hover:border-primary/30 border border-stone-100 dark:border-white/5 transition-all group/opt text-left">
-                            <span className="font-bold text-stone-700 dark:text-stone-200 group-hover/opt:text-primary transition-colors">Food Culture 🍜</span>
-                            <div className="size-5 rounded-full border-2 border-stone-300 dark:border-stone-600 group-hover/opt:border-primary group-hover/opt:bg-primary transition-all"></div>
-                        </button>
-                    </div>
-                    <div className="mt-6 text-center">
-                        <p className="text-xs text-stone-400 font-medium">124 students have voted</p>
-                    </div>
-                </div>
+                <PollWidget
+                  results={poll}
+                  userVoteOptionId={userVoteOptionId}
+                  isSignedIn={!!user}
+                />
 
                 {/* Quick Stats / Info */}
                 <div className="bg-secondary/5 border border-secondary/10 rounded-[2rem] p-8 flex flex-col gap-4">
