@@ -107,27 +107,9 @@ export default async function EventDetailsPage({
               </div>
             </div>
 
-            {/* 3. Description & Details */}
-            <div className="space-y-8">
-              <div className="prose dark:prose-invert max-w-none prose-lg text-stone-600 dark:text-stone-300 font-medium">
-                <p className="whitespace-pre-line">{event.description ?? 'Details coming soon.'}</p>
-              </div>
-
-              {/* What to expect (static) */}
-              <div>
-                <h3 className="text-lg font-bold text-stone-900 dark:text-white mb-4 flex items-center gap-2">
-                  <span className="material-symbols-outlined text-primary">verified</span>
-                  What to expect
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {['Safe Space', 'Ice-breakers', 'Boba Tea', 'Small Groups'].map((item, i) => (
-                    <div key={i} className="flex items-center gap-3 p-4 bg-surface-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-white/5">
-                      <span className="material-symbols-outlined text-stone-400">check_circle</span>
-                      <span className="font-bold text-stone-700 dark:text-stone-200">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+            {/* 3. Description */}
+            <div className="prose dark:prose-invert max-w-none prose-lg text-stone-600 dark:text-stone-300 font-medium">
+              <p className="whitespace-pre-line">{event.description ?? 'Details coming soon.'}</p>
             </div>
 
             {/* 4. Attendees */}
@@ -144,32 +126,27 @@ export default async function EventDetailsPage({
           <div className="lg:col-span-5">
             <div className="sticky top-24 space-y-6">
               <div className="bg-white dark:bg-surface-dark rounded-[2.5rem] p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none border border-stone-200 dark:border-white/5 relative overflow-hidden">
-                <div className="flex justify-between items-start mb-8">
-                  <div>
-                    <p className="text-stone-500 font-bold uppercase text-xs tracking-wider mb-1">Total Free</p>
-                    <h2 className="text-4xl font-black text-stone-900 dark:text-white">$0</h2>
-                  </div>
-                  <div className="text-right">
-                    {spotsLeft === null ? (
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-400 text-xs font-bold border border-green-200 dark:border-green-900/50">
-                        <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                        Open
-                      </div>
-                    ) : spotsLeft === 0 ? (
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 dark:bg-red-900/20 text-red-700 dark:text-red-400 text-xs font-bold border border-red-200 dark:border-red-900/50">
-                        Full
-                      </div>
-                    ) : spotsLeft <= 5 ? (
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 text-xs font-bold border border-amber-200 dark:border-amber-900/50">
-                        Only {spotsLeft} left
-                      </div>
-                    ) : (
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-400 text-xs font-bold border border-green-200 dark:border-green-900/50">
-                        <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                        {spotsLeft} spots left
-                      </div>
-                    )}
-                  </div>
+                <div className="flex items-center justify-between mb-8">
+                  <p className="text-lg font-black text-stone-900 dark:text-white">Reserve your spot</p>
+                  {spotsLeft === null ? (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-400 text-xs font-bold border border-green-200 dark:border-green-900/50">
+                      <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                      Open
+                    </span>
+                  ) : spotsLeft === 0 ? (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 dark:bg-red-900/20 text-red-700 dark:text-red-400 text-xs font-bold border border-red-200 dark:border-red-900/50">
+                      Full
+                    </span>
+                  ) : spotsLeft <= 5 ? (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 text-xs font-bold border border-amber-200 dark:border-amber-900/50">
+                      Only {spotsLeft} left
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-400 text-xs font-bold border border-green-200 dark:border-green-900/50">
+                      <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                      {spotsLeft} spots left
+                    </span>
+                  )}
                 </div>
 
                 {/* Timeline */}
@@ -209,17 +186,13 @@ export default async function EventDetailsPage({
                   )}
                 </div>
 
-                <div className="space-y-3">
-                  <RsvpButton
-                    eventId={event.id}
-                    initialStatus={myStatus}
-                    userSignedIn={!!user}
-                    isFull={isFull}
-                  />
-                  <button className="w-full py-3 rounded-xl bg-stone-100 dark:bg-white/5 text-stone-600 dark:text-stone-300 font-bold hover:bg-stone-200 dark:hover:bg-white/10 transition-colors">
-                    Add to Calendar
-                  </button>
-                </div>
+                <RsvpButton
+                  eventId={event.id}
+                  initialStatus={myStatus}
+                  userSignedIn={!!user}
+                  isFull={isFull}
+                />
+                <p className="text-center text-xs text-stone-400 mt-3">Free for all members · all levels welcome</p>
               </div>
             </div>
           </div>

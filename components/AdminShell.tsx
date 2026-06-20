@@ -116,15 +116,7 @@ export default function AdminShell({
         {/* Desktop Header */}
         <header className="h-20 bg-background-light dark:bg-background-dark/50 backdrop-blur-md border-b border-stone-200 dark:border-white/5 hidden md:flex items-center justify-end px-8 shrink-0 z-10 sticky top-0">
           <div className="flex items-center gap-4">
-            <div className="hidden md:flex items-center bg-white dark:bg-surface-dark-dim rounded-full px-4 py-2.5 w-72 border border-stone-200 dark:border-white/5 focus-within:border-primary/50 focus-within:ring-4 focus-within:ring-primary/10 transition-all shadow-sm">
-              <span className="material-symbols-outlined text-stone-400 text-[20px]">search</span>
-              <input className="bg-transparent border-none text-sm w-full focus:ring-0 placeholder:text-stone-400 ml-2 text-stone-900 dark:text-white p-0 font-medium" placeholder="Search events or members..." type="text" />
-            </div>
             <div className="flex items-center gap-3 pl-2">
-              <button className="p-2.5 rounded-full bg-white dark:bg-surface-dark-dim border border-stone-200 dark:border-white/5 text-stone-500 hover:text-primary hover:border-primary/30 dark:text-stone-400 transition-all relative shadow-sm hover:shadow-md">
-                <span className="material-symbols-outlined text-[20px] block">notifications</span>
-                <span className="absolute top-2.5 right-3 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-[#182430]"></span>
-              </button>
               <div className="flex items-center gap-2 pl-1" title={email}>
                 {avatarUrl ? (
                   <Image src={avatarUrl} alt={name} width={40} height={40} className="w-10 h-10 rounded-full border-2 border-white dark:border-surface-dark shadow-md object-cover" />
