@@ -3,33 +3,70 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-function siteUrl(): string {
-  return process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+export type AuthState = { error?: string; message?: string };
+
+function safeNext(next: FormDataEntryValue | null): string {
+  const n = typeof next === "string" ? next : "";
+  if (!n || !n.startsWith("/") || n.startsWith("//") || n.includes("://")) return "/";
+  return n;
 }
 
-/**
- * Starts the Google OAuth flow. `next` is the path to return to after sign-in.
- * Redirects to Google on success; throws (Next redirect) so it never returns.
- */
-export async function signInWithGoogle(formData: FormData) {
-  const next = (formData.get("next") as string) || "/";
+/** Sign in with email + password. */
+export async function signIn(
+  _prev: AuthState,
+  formData: FormData,
+): Promise<AuthState> {
+  const email = (formData.get("email") as string)?.trim() ?? "";
+  const password = (formData.get("password") as string) ?? "";
+  const next = safeNext(formData.get("next"));
+
+  if (!email || !password) return { error: "Email and password are required." };
+
   const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) return { error: "Incorrect email or password." };
 
-  const redirectTo = `${siteUrl()}/auth/callback?next=${encodeURIComponent(next)}`;
+  redirect(next);
+}
 
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: "google",
-    options: { redirectTo },
+/** Create an account with email + password. */
+export async function signUp(
+  _prev: AuthState,
+  formData: FormData,
+): Promise<AuthState> {
+  const fullName = (formData.get("fullName") as string)?.trim() || null;
+  const email = (formData.get("email") as string)?.trim() ?? "";
+  const password = (formData.get("password") as string) ?? "";
+  const next = safeNext(formData.get("next"));
+
+  if (!email || !password) return { error: "Email and password are required." };
+  if (password.length < 6) return { error: "Password must be at least 6 characters." };
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name: fullName },
+      emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/auth/callback?next=${encodeURIComponent(next)}`,
+    },
   });
 
-  if (error || !data?.url) {
-    redirect("/login?error=oauth_init_failed");
+  if (error) {
+    if (error.message?.toLowerCase().includes("registered")) {
+      return { error: "That email is already registered. Try signing in." };
+    }
+    return { error: error.message || "Could not create your account." };
   }
 
-  redirect(data.url);
+  // If email confirmation is OFF in Supabase, a session is created immediately.
+  if (data.session) redirect(next);
+
+  // Otherwise the user must confirm via the emailed link.
+  return { message: "Check your email to confirm your account, then sign in." };
 }
 
-/** Signs the current user out and returns to the home page. */
+/** Sign the current user out. */
 export async function signOut() {
   const supabase = await createClient();
   await supabase.auth.signOut();

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SignInButton from "./SignInButton";
+import EmailAuthForm from "./EmailAuthForm";
 
 function safeNext(next: string | undefined): string {
   if (!next || !next.startsWith("/") || next.startsWith("//") || next.includes("://")) {
@@ -34,12 +34,12 @@ export default async function LoginPage({
 
         {error && (
           <div className="mb-6 flex items-center gap-2 rounded-xl bg-red-50 dark:bg-red-900/15 border border-red-200 dark:border-red-900/30 px-4 py-3 text-sm text-red-700 dark:text-red-300">
-            <span className="material-symbols-outlined text-lg">error</span>
-            <span>Sign-in didn&apos;t complete. Please try again.</span>
+            <span className="material-symbols-outlined text-lg" aria-hidden="true">error</span>
+            <span>That link didn&apos;t work. Please sign in below.</span>
           </div>
         )}
 
-        <SignInButton next={next} />
+        <EmailAuthForm next={next} />
 
         <p className="mt-6 text-center text-xs text-stone-400">
           By continuing you agree to the{" "}

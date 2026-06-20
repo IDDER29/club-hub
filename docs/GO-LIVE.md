@@ -1,8 +1,8 @@
 # Club Hub — Go-Live Checklist
 
-The app is built and builds green, but it needs a real Supabase project + Google OAuth credentials to actually run (auth + data). These steps require dashboard access only you have. Once done, the app works locally and on Vercel with no code changes.
+The app is built and builds green, but it needs a real Supabase project to actually run (auth + data). Auth is plain **email + password** — no Google/OAuth setup required. These steps require dashboard access only you have. Once done, the app works locally and on Vercel with no code changes.
 
-Estimated time: ~30–45 minutes.
+Estimated time: ~15–20 minutes.
 
 ---
 
@@ -36,17 +36,10 @@ alter database postgres set app.admin_emails = 'idderaitelmouden@gmail.com';
 ```
 > This powers the `is_admin()` SQL function used by RLS. It must match `ADMIN_EMAILS` in your env (step 5). Re-run whenever the admin list changes.
 
-## 4. Configure Google OAuth (~10 min)
-**Google Cloud Console** ([console.cloud.google.com](https://console.cloud.google.com) → APIs & Services → Credentials):
-1. Create an **OAuth 2.0 Client ID** (type: Web application).
-2. **Authorized redirect URIs** → add: `https://<your-project-ref>.supabase.co/auth/v1/callback`
-3. Copy the **Client ID** and **Client Secret**.
-
-**Supabase dashboard** (Authentication → Providers → Google):
-1. Enable Google, paste the Client ID + Secret, save.
-2. Authentication → **URL Configuration**:
-   - **Site URL**: `http://localhost:3000` for dev (or your Vercel domain for prod)
-   - **Redirect URLs**: add `http://localhost:3000/auth/callback` and `https://<your-domain>/auth/callback`
+## 4. Email auth settings (~2 min)
+Email/password auth is **on by default** in Supabase — nothing to install. Two optional settings (Authentication → Providers → Email, and Authentication → URL Configuration):
+- **Confirm email** — if you turn this **OFF**, a new account is signed in immediately after "Create Account" (simplest for testing). If you leave it **ON**, new users get a confirmation email and must click the link before signing in (the `/auth/callback` route handles that link).
+- **Site URL** → `http://localhost:3000` for dev (or your Vercel domain for prod). Used for the confirmation-email link only.
 
 ## 5. Set environment variables (~3 min)
 Copy `.env.example` to `.env.local` and fill in real values:
@@ -63,7 +56,7 @@ SUPABASE_SERVICE_ROLE_KEY=<service-role-key>
 ```bash
 npm run dev
 ```
-- Visit `http://localhost:3000` → click **Join Club** → sign in with Google.
+- Visit `http://localhost:3000` → click **Join Club** → **Create Account** with your email + a password (use the email in `ADMIN_EMAILS` so you get admin access).
 - Check Supabase **Table Editor → profiles**: your row should appear.
 - Sign in with your admin email → `/admin/dashboard` loads. A non-admin account is redirected to `/login`.
 - Create an event in `/admin/create-event` → it appears on `/hub` and the landing page.
@@ -76,7 +69,7 @@ npm run dev
    ```
 2. In **Vercel** → import the GitHub repo (`IDDER29/club-hub`).
 3. Add all five env vars from step 5 in **Project Settings → Environment Variables** (set `NEXT_PUBLIC_SITE_URL` to the Vercel production domain; mark `SUPABASE_SERVICE_ROLE_KEY` + `ADMIN_EMAILS` as not exposed to the browser — they already have no `NEXT_PUBLIC_` prefix).
-4. Update **Google Cloud** redirect URIs and **Supabase URL Configuration** with the production domain.
+4. Update **Supabase → Authentication → URL Configuration → Site URL** to the production domain (only matters if email confirmation is on).
 5. Deploy. Re-run the step 6 smoke tests against the production URL.
 
 ---
@@ -84,7 +77,7 @@ npm run dev
 ## Acceptance smoke tests (after go-live)
 - [ ] Signed-out visitor can browse `/`, `/hub`, `/events/[id]`.
 - [ ] `/admin/*` redirects signed-out and non-admin users to `/login`.
-- [ ] Google sign-in creates a `profiles` row.
+- [ ] Creating an account (email + password) creates a `profiles` row.
 - [ ] Member RSVP toggles and the count + facepile update; no double-RSVP.
 - [ ] Member can vote once per poll; results show live; admin can create/close polls.
 - [ ] Admin dashboard shows real member / event / poll counts.
